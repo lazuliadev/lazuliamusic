@@ -72,7 +72,7 @@ window.THEME_JEUX = {
       { titre: "Mega Man 2", jaquette: "jaquettes/jeux/mega-man-2.jpg", plateformes: "NES", morceau: "Dr. Wily Stage 1", auteur: "Takashi Tateishi", yt: "https://youtu.be/WJRoRt155mA?si=xRE6Jiiz24TbNlsB" },
       { titre: "Ninja Gaiden", jaquette: "jaquettes/jeux/ninja-gaiden.jpg", plateformes: "NES", morceau: "Unbreakable Determination", auteur: "Keiji Yamagishi", yt: "https://youtu.be/qv0TSofXC1w?si=tsik2QFtkEJwt1IO" },
       { titre: "Dragon Quest III", jaquette: "jaquettes/jeux/dragon-quest-iii.jpg", plateformes: "NES", morceau: "Adventure", auteur: "Koichi Sugiyama", yt: "https://youtu.be/QdGs1MeviM8?si=iaJL8ZKCVlaupf5o" },
-      { titre: "Super Mario Bros. 2", jaquette: "jaquettes/jeux/super-mario-bros-2.jpg", plateformes: "NES", morceau: "Overworld Theme", auteur: "Koji Kondo", yt: "https://youtu.be/yBISfv-6hfo?si=MTp57fZytpmYZYvw" },
+      { titre: "Super Mario Bros. 2 (version US)",jaquette: "jaquettes/jeux/super-mario-bros-2.jpg", plateformes: "NES", morceau: "Overworld Theme", auteur: "Koji Kondo", yt: "https://youtu.be/yBISfv-6hfo?si=MTp57fZytpmYZYvw" },
       { titre: "Final Fantasy II", jaquette: "jaquettes/jeux/final-fantasy-ii.jpg", plateformes: "NES", morceau: "Rebel Army Theme", auteur: "Nobuo Uematsu", yt: "https://youtu.be/fPaqiLZ7mlg?si=oro7WDdIYM0grPu3" },
       { titre: "Altered Beast", jaquette: "jaquettes/jeux/altered-beast.jpg", plateformes: "Arcade, Mega Drive", morceau: "Stage 1", auteur: "Sega", yt: "https://youtu.be/mvXzsqTzeh0?si=ZrNlbkywAPX6YQHe" }
     ],
@@ -189,22 +189,22 @@ window.THEME_JEUX = {
     2000: [
       { titre: "Final Fantasy IX", jaquette: "jaquettes/jeux/final-fantasy-ix.jpg", plateformes: "PlayStation", morceau: "Vamo' alla Flamenco", auteur: "Nobuo Uematsu", yt: "https://youtu.be/RAxmjZVb_HQ?si=lgIbb8msb-s5t7LD&t=15" },
       { titre: "Deus Ex", jaquette: "jaquettes/jeux/deus-ex.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Alexander Brandon", yt: "https://youtu.be/Rm9PJNF3sE0?si=ZGUw3tc5BRXUuCI9&t=25" },
+      { titre: "Final Fantasy IX", jaquette: "jaquettes/jeux/final-fantasy-ix.jpg", plateformes: "PlayStation", morceau: "A Place to Call Home", auteur: "Nobuo Uematsu", yt: "https://youtu.be/-l5lsmIsxFI?si=nOb-fS7LwTRSmsPN" },
+      { titre: "Final Fantasy IX", jaquette: "jaquettes/jeux/final-fantasy-ix.jpg", plateformes: "PlayStation", morceau: "Festival of the Hunt", auteur: "Nobuo Uematsu", yt: "https://youtu.be/TnmbGIt1cw8?si=7cEhkiO0gUAbUGMB" },
       { titre: "Les Sims", jaquette: "jaquettes/jeux/les-sims.jpg", plateformes: "PC", morceau: "Buy Mode 1", auteur: "Jerry Martin", yt: "https://youtu.be/399YneFTwh0?si=UijNsOWAUbf5Afx0&t=12" },
-      { titre: "Skies of Arcadia", jaquette: "jaquettes/jeux/skies-of-arcadia.jpg", plateformes: "Dreamcast", morceau: "Thème principal", auteur: "Yutaka Minobe, Tatsuyuki Maeda", yt: "https://youtu.be/xVYZ-XdyQW0?si=Gee1SW2sV2MA1ZS-" },
-      { titre: "Phantasy Star Online", jaquette: "jaquettes/jeux/phantasy-star-online.jpg", plateformes: "Dreamcast", morceau: "Can Still See the Light", auteur: "Hideaki Kobayashi", yt: "https://youtu.be/obH5r9V0VRE?si=LNv2YN0DBjCG_gtH" },
-      { titre: "Paper Mario", jaquette: "jaquettes/jeux/paper-mario.jpg", plateformes: "Nintendo 64", morceau: "Thème titre", auteur: "Yuka Tsujiyoko", yt: "https://youtu.be/eH1a-QQhFdk?si=g6QH04Qwx6p6neT3&t=18" },
-      { titre: "Marvel vs. Capcom 2", jaquette: "jaquettes/jeux/marvel-vs-capcom-2.jpg", plateformes: "Arcade, Dreamcast", morceau: "Thème titre", auteur: "Capcom", yt: "https://youtu.be/YHNjEDhPPGw?si=nrNIF5m0tguYaGXr&t=6" },
-      { titre: "Hitman: Codename 47", jaquette: "jaquettes/jeux/hitman-codename-47.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Jesper Kyd", yt: "https://youtu.be/BwfDOxBrLIQ?si=iWf5JneCo-BHn3QI&t=74" }
+      { titre: "Final Fantasy IX", jaquette: "jaquettes/jeux/final-fantasy-ix.jpg", plateformes: "PlayStation", morceau: "Not Alone", auteur: "Nobuo Uematsu", yt: "https://youtu.be/5Gw5NClKztU?si=3-o4zJhTcCccURw2&t=14" },
+      { titre: "Hitman: Codename 47", jaquette: "jaquettes/jeux/hitman-codename-47.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Jesper Kyd", yt: "https://youtu.be/BwfDOxBrLIQ?si=iWf5JneCo-BHn3QI&t=74" },
+      { titre: "Final Fantasy IX", jaquette: "jaquettes/jeux/final-fantasy-ix.jpg", plateformes: "PlayStation", morceau: "Something to Protect", auteur: "Nobuo Uematsu", yt: "https://youtu.be/M2bCKPkw3k0?si=P7DgzSdHM-7tYnNJ&t=5" }
     ],
     2001: [
-      { titre: "Final Fantasy X", jaquette: "jaquettes/jeux/final-fantasy-x.jpg", plateformes: "PlayStation 2", morceau: "To Zanarkand", auteur: "Nobuo Uematsu", yt: "https://youtu.be/QQq0zv_JXEk?si=ISfkCSQ_nsgaKnbt" },
-      { titre: "Metal Gear Solid 2: Sons of Liberty", jaquette: "jaquettes/jeux/metal-gear-solid-2-sons-of-liberty.jpg", plateformes: "PlayStation 2", morceau: "Main Theme", auteur: "Harry Gregson-Williams", yt: "https://youtu.be/QiPon8lr48U?si=A_BQZF22EeX5VdxI&t=40" },
       { titre: "Super Smash Bros. Melee", jaquette: "jaquettes/jeux/super-smash-bros-melee.jpg", plateformes: "GameCube", morceau: "Menu 1", auteur: "Hirokazu Ando", yt: "https://youtu.be/ifa_OexXEAk?si=zQ-4u1dP--yf8DgP" },
-      { titre: "Sonic Adventure 2", jaquette: "jaquettes/jeux/sonic-adventure-2.jpg", plateformes: "Dreamcast", morceau: "City Escape", auteur: "Jun Senoue", yt: "https://youtu.be/5WcyVvWZJU4?si=Sl2zbFJ51lCYvs1Q" },
+      { titre: "Final Fantasy X", jaquette: "jaquettes/jeux/final-fantasy-x.jpg", plateformes: "PlayStation 2", morceau: "Battle Theme", auteur: "Nobuo Uematsu", yt: "https://youtu.be/0yuV3H-LPQw?si=6AR9JV4sfkvubeLn" },
       { titre: "Grand Theft Auto III", jaquette: "jaquettes/jeux/grand-theft-auto-iii.jpg", plateformes: "PlayStation 2", morceau: "Thème principal", auteur: "Craig Conner", yt: "https://youtu.be/h1ydtIHxHfM?si=wxuIybONJvvW8-Uq&t=20" },
+      { titre: "Final Fantasy X", jaquette: "jaquettes/jeux/final-fantasy-x.jpg", plateformes: "PlayStation 2", morceau: "Suteki da ne", auteur: "Nobuo Uematsu", yt: "https://youtu.be/Ze6w1sLvymM?si=yCIdWeX33kgYR-S9&t=41" },
       { titre: "Max Payne", jaquette: "jaquettes/jeux/max-payne.jpg", plateformes: "PC, PlayStation 2, Xbox", morceau: "Thème principal", auteur: "Kärtsy Hatakka, Kimmo Kajasto", yt: "https://youtu.be/Cv0y0On8ZGQ?si=LD2fua6H5lLmEVtF&t=6" },
+      { titre: "Final Fantasy X", jaquette: "jaquettes/jeux/final-fantasy-x.jpg", plateformes: "PlayStation 2", morceau: "To Zanarkand", auteur: "Nobuo Uematsu", yt: "https://youtu.be/QQq0zv_JXEk?si=ISfkCSQ_nsgaKnbt" },
       { titre: "Phoenix Wright: Ace Attorney", jaquette: "jaquettes/jeux/phoenix-wright-ace-attorney.jpg", plateformes: "Game Boy Advance", morceau: "Pressing Pursuit ~ Cornered", auteur: "Masakazu Sugimori", yt: "https://youtu.be/UxnvGDK0WGM?si=fu255LL3PSg-q7Gt" },
-      { titre: "Tekken 4", jaquette: "jaquettes/jeux/tekken-4.jpg", plateformes: "Arcade, PlayStation 2", morceau: "Intro", auteur: "Namco", yt: "https://youtu.be/BnvBAKsiU7w?si=fdNKKjIZOjAJSNpt&t=16" }
+      { titre: "Final Fantasy X", jaquette: "jaquettes/jeux/final-fantasy-x.jpg", plateformes: "PlayStation 2", morceau: "Hymn - Ifrit", auteur: "Nobuo Uematsu", yt: "https://youtu.be/4Q_d6I8cu40?si=4EgVGDsh5a0ptB56" }
     ],
     2002: [
       { titre: "The Legend of Zelda: The Wind Waker", jaquette: "jaquettes/jeux/the-legend-of-zelda-the-wind-waker.jpg", plateformes: "GameCube", morceau: "The Great Sea", auteur: "Kenta Nagata, Hajime Wakai, Toru Minegishi, Koji Kondo", yt: "https://youtu.be/xV9_iMpXv-U?si=-G4MTUhYQhEbTR6H" },
@@ -249,10 +249,10 @@ window.THEME_JEUX = {
     2006: [
       { titre: "The Legend of Zelda: Twilight Princess", jaquette: "jaquettes/jeux/the-legend-of-zelda-twilight-princess.jpg", plateformes: "GameCube, Wii", morceau: "Hyrule Field", auteur: "Toru Minegishi, Asuka Ohta, Koji Kondo", yt: "https://youtu.be/t6JgG__XbRA?si=IZ6inWrJEch-gGKH" },
       { titre: "Final Fantasy XII", jaquette: "jaquettes/jeux/final-fantasy-xii.png", plateformes: "PlayStation 2", morceau: "The Dalmasca Eastersand", auteur: "Hitoshi Sakimoto", yt: "https://youtu.be/GjJwIACkaPc?si=TCdBWR28S5uKc_hO" },
-      { titre: "Gears of War", jaquette: "jaquettes/jeux/gears-of-war.jpg", plateformes: "Xbox 360", morceau: "Thème principal", auteur: "Kevin Riepl", yt: "https://youtu.be/j_Pouu3EjMs?si=oqi3X9tqqQ2-cc0l&t=58" },
       { titre: "New Super Mario Bros.", jaquette: "jaquettes/jeux/new-super-mario-bros.jpg", plateformes: "Nintendo DS", morceau: "Overworld Theme", auteur: "Asuka Ohta, Hajime Wakai", yt: "https://youtu.be/YOxqgLUPFHg?si=rznJk7CSGTlFO-G0" },
       { titre: "Wii Sports", jaquette: "jaquettes/jeux/wii-sports.jpg", plateformes: "Wii", morceau: "Thème titre", auteur: "Kazumi Totaka", yt: "https://youtu.be/2qvAxPqy2wA?si=dFlC3OiDQbnP7MFt" },
       { titre: "Hitman: Blood Money", jaquette: "jaquettes/jeux/hitman-blood-money.jpg", plateformes: "PC, PlayStation 2, Xbox, Xbox 360", morceau: "Thème principal", auteur: "Jesper Kyd", yt: "https://youtu.be/szRp7liBNn0?si=tJNOPA6uU-TYcQVt&t=36" },
+      { titre: "Final Fantasy XII", jaquette: "jaquettes/jeux/final-fantasy-xii.png", plateformes: "PlayStation 2", morceau: "Esper Battle", auteur: "Hitoshi Sakimoto", yt: "https://youtu.be/m34qv9wFR_A?si=JHeDRuQXAiKTqVgt" },
       { titre: "Bully", jaquette: "jaquettes/jeux/bully.jpg", plateformes: "PlayStation 2", morceau: "Thème principal", auteur: "Shawn Lee", yt: "https://youtu.be/0L1ZPtElmFM?si=yPR7wCXkiGp_pa_B" },
       { titre: "Anno 1701", jaquette: "jaquettes/jeux/anno-1701.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Tilman Sillescu", yt: "https://youtu.be/ralsfhGn_GA?si=zwEHExX6KRRQNMsu" }
     ],
@@ -277,9 +277,9 @@ window.THEME_JEUX = {
       { titre: "Prince of Persia", jaquette: "jaquettes/jeux/prince-of-persia.jpg", plateformes: "PlayStation 3, Xbox 360, PC", morceau: "Thème principal", auteur: "Inon Zur", yt: "https://youtu.be/g-YR4VV7ovU?si=GU4O_ddjzK2kldaX&t=10" }
     ],
     2009: [
-      { titre: "Uncharted 2: Among Thieves", jaquette: "jaquettes/jeux/uncharted-2-among-thieves.jpg", plateformes: "PlayStation 3", morceau: "Nate's Theme 2.0", auteur: "Greg Edmonson", yt: "https://youtu.be/To2nyZRpZ38?si=W-ovLVqjy6HO1NTu&t=6" },
+      { titre: "Final Fantasy XIII", jaquette: "jaquettes/jeux/final-fantasy-xiii.jpg", plateformes: "PlayStation 3", morceau: "Fang's Theme", auteur: "Masashi Hamauzu", yt: "https://youtu.be/P01ce_nT1b4?si=T5p_N2Sn6I6CmnqS" },
       { titre: "Assassin's Creed II", jaquette: "jaquettes/jeux/assassin-s-creed-ii.jpg", plateformes: "Xbox 360, PlayStation 3, PC", morceau: "Ezio's Family", auteur: "Jesper Kyd", yt: "https://youtu.be/FSVHx23ByhM?si=77C90NfoteVgtDgq&t=186" },
-      { titre: "Batman: Arkham Asylum", jaquette: "jaquettes/jeux/batman-arkham-asylum.jpg", plateformes: "Xbox 360, PlayStation 3, PC", morceau: "Enter the Asylum", auteur: "Nick Arundel, Ron Fish", yt: "https://youtu.be/RRxYFvUd6Yw?si=4PvQ6k0viaBustHX" },
+      { titre: "Final Fantasy XIII", jaquette: "jaquettes/jeux/final-fantasy-xiii.jpg", plateformes: "PlayStation 3", morceau: "A Struggle Against Fate", auteur: "Masashi Hamauzu", yt: "https://youtu.be/BRi2po6hVxQ?si=Hk_VLg9mFOU207yO" },
       { titre: "Demon's Souls", jaquette: "jaquettes/jeux/demon-s-souls.jpg", plateformes: "PlayStation 3", morceau: "Thème principal", auteur: "Shunsuke Kida", yt: "https://youtu.be/BnZc5FAojRs?si=FZznLrw6jSvDKKzl&t=20" },
       { titre: "Plants vs. Zombies", jaquette: "jaquettes/jeux/plants-vs-zombies.jpg", plateformes: "PC", morceau: "Graze the Roof", auteur: "Laura Shigihara", yt: "https://youtu.be/GX_RRosndQk?si=U2SDvhxEwuZIjkMx" },
       { titre: "Angry Birds", jaquette: "jaquettes/jeux/angry-birds.jpg", plateformes: "iPhone, Android, PC", morceau: "Thème principal", auteur: "Ari Pulkkinen", yt: "https://youtu.be/DehK_Y0TUbE?si=tUp6vJqPoSWiI79j" },
@@ -348,13 +348,13 @@ window.THEME_JEUX = {
       { titre: "Xenoblade Chronicles X", jaquette: "jaquettes/jeux/xenoblade-chronicles-x.jpg", plateformes: "Wii U", morceau: "Uncontrollable", auteur: "Hiroyuki Sawano", yt: "https://youtu.be/xOeb7StJlRc?si=s1u1CumJ6rfWe2k_" }
     ],
     2016: [
-      { titre: "Overwatch", jaquette: "jaquettes/jeux/overwatch.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Thème principal", auteur: "Derek Duke", yt: "https://youtu.be/PDanWcodhOQ?si=mGWvhiHrRtEvUzZV&t=14" },
+      { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Valse di Fantastica", auteur: "Yoko Shimomura", yt: "https://youtu.be/FkKVUswNxX8?si=2HbZw3IAQWCgGWwn" },
       { titre: "Doom", jaquette: "jaquettes/jeux/doom.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "BFG Division", auteur: "Mick Gordon", yt: "https://youtu.be/QHRuTYtSbJQ?si=uTqqhIsHMWgqn-19&t=62" },
       { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Apocalypsis Noctis", auteur: "Yoko Shimomura", yt: "https://youtu.be/vzgEpQ0cLX4?si=iHUy7JTgLySHkOhD" },
       { titre: "Stardew Valley", jaquette: "jaquettes/jeux/stardew-valley.jpg", plateformes: "PC", morceau: "Spring (It's a Big World Outside)", auteur: "ConcernedApe", yt: "https://youtu.be/FO9WXi9gxQg?si=jaG6JuvS-0h8e0pS&t=12" },
       { titre: "Persona 5", jaquette: "jaquettes/jeux/persona-5.jpg", plateformes: "PlayStation 4, PlayStation 3", morceau: "Life Will Change (instrumental)", auteur: "Shoji Meguro", yt: "https://youtu.be/wPaCgNDwqqs?si=Ly77eF57edv-kYwh&t=28" },
-      { titre: "Uncharted 4: A Thief's End", jaquette: "jaquettes/jeux/uncharted-4-a-thief-s-end.jpg", plateformes: "PlayStation 4", morceau: "A Thief's End", auteur: "Henry Jackman", yt: "https://youtu.be/hyVfs0CnfPo?si=8Ibydgsure2WzXmi&t=59" },
-      { titre: "Dark Souls III", jaquette: "jaquettes/jeux/dark-souls-iii.jpg", plateformes: "PlayStation 4, Xbox One, PC", morceau: "Soul of Cinder", auteur: "Yuka Kitamura", yt: "https://youtu.be/x0euNw-4YOo?si=_nRvpZC--ljfa89u&t=107" },
+      { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Veiled in Black", auteur: "Yoko Shimomura", yt: "https://youtu.be/QAaNgHGnn2A?si=zgE3Ok8IbdHGHW6s&t=18" },
+      { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Omnis Lacrima", auteur: "Yoko Shimomura", yt: "https://youtu.be/jrhUsgR5S4s?si=NT4jhLjA7BDbfhAc" },
       { titre: "Street Fighter V", jaquette: "jaquettes/jeux/street-fighter-v.jpg", plateformes: "PlayStation 4, PC", morceau: "Ken's Theme", auteur: "Capcom", yt: "https://youtu.be/1t8B3Sx8X-0?si=0LeUHnDrXSJYQ_Lp&t=9" }
     ],
     2017: [
@@ -389,13 +389,13 @@ window.THEME_JEUX = {
     ],
     2020: [
       { titre: "Animal Crossing: New Horizons", jaquette: "jaquettes/jeux/animal-crossing-new-horizons.jpg", plateformes: "Switch", morceau: "Thème principal", auteur: "Kazumi Totaka, Yasuaki Iwata", yt: "https://youtu.be/f0yelOf7rGI?si=Ps5d_zomKxY_aSO6" },
+      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "⚠ Bombing Mission", auteur: "Nobuo Uematsu (arr. Masashi Hamauzu, Mitsuto Suzuki)", yt: "https://youtu.be/ewZK8pizAxA?si=HFjQjOLaBLgauqNQ&t=28" },
       { titre: "Doom Eternal", jaquette: "jaquettes/jeux/doom-eternal.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "The Only Thing They Fear Is You", auteur: "Mick Gordon", yt: "https://youtu.be/kpnW68Q8ltc?si=L0MrioT59-WaN9I3" },
       { titre: "Cyberpunk 2077", jaquette: "jaquettes/jeux/cyberpunk-2077.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "V", auteur: "P.T. Adamczyk", yt: "https://youtu.be/yvlP4KYW7BE?si=ev6O0fV74IispXVn&t=87" },
+      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "Hollow", auteur: "Nobuo Uematsu (chant : Yosh)", yt: "https://youtu.be/HWW_ZbClilY?si=sItEXId_RllOK7BR" },
       { titre: "Fall Guys", jaquette: "jaquettes/jeux/fall-guys.jpg", plateformes: "PC, PlayStation 4", morceau: "Everybody Falls", auteur: "Jukio Kallio, Daniel Hagström", yt: "https://youtu.be/ys4rkcMbtjY?si=m6ri_c9lXpl9SaiZ" },
       { titre: "Valorant", jaquette: "jaquettes/jeux/valorant.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Riot Games", yt: "https://youtu.be/mx7fQOnt82E?si=hfcUNyEFVUEV1qca" },
-      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "⚠ Bombing Mission", auteur: "Nobuo Uematsu (arr. Masashi Hamauzu, Mitsuto Suzuki)", yt: "https://youtu.be/ewZK8pizAxA?si=HFjQjOLaBLgauqNQ&t=28" },
-      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "⚠ The Airbuster", auteur: "Nobuo Uematsu (arr. Masashi Hamauzu, Mitsuto Suzuki)", yt: "https://youtu.be/9jK4Lp63L1M?si=chpbSzNGLSGzs6IE" },
-      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "Hollow", auteur: "Nobuo Uematsu (chant : Yosh)", yt: "https://youtu.be/HWW_ZbClilY?si=sItEXId_RllOK7BR" }
+      { titre: "Final Fantasy VII Remake", jaquette: "jaquettes/jeux/final-fantasy-vii-remake.jpg", plateformes: "PlayStation 4", morceau: "⚠ The Airbuster", auteur: "Nobuo Uematsu (arr. Masashi Hamauzu, Mitsuto Suzuki)", yt: "https://youtu.be/9jK4Lp63L1M?si=chpbSzNGLSGzs6IE" }
     ],
     2021: [
       { titre: "It Takes Two", jaquette: "jaquettes/jeux/it-takes-two.jpg", plateformes: "PC, PlayStation 4, PlayStation 5, Xbox One, Xbox Series", morceau: "Thème principal", auteur: "Kristofer Maddigan, Gustaf Grefberg", yt: "https://youtu.be/LhU8DbzY6yw?si=yKKl9g7j9EFVsWV6&t=106" },
@@ -420,52 +420,52 @@ window.THEME_JEUX = {
     // 2023 : exception voulue, 10 morceaux (5 pour Final Fantasy XVI, 4 pour Octopath Traveler II).
     2023: [
       { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Away", auteur: "Masayoshi Soken", yt: "https://youtu.be/ZfIXHgAq6Kw?si=mx0qqaLJiDOvcsOh&t=178" },
-      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Hide, Hideaway", auteur: "Masayoshi Soken", yt: "https://youtu.be/Cfdv3vkulwU?si=BVDzSCEClxWo5Tzb" },
-      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Find the Flame", auteur: "Masayoshi Soken", yt: "https://youtu.be/8RPnAc71fTU?si=zrddemxYdFcGl4W1" },
-      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "To Sail Forbidden Seas", auteur: "Masayoshi Soken", yt: "https://youtu.be/KwFacgW3eic?si=J8ZbE8kxHbeV3kus" },
-      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Ascension", auteur: "Masayoshi Soken", yt: "https://youtu.be/rogKdcO7t3A?si=lkpkKRkLAVO9mle9&t=174" },
       { titre: "Octopath Traveler II", jaquette: "jaquettes/jeux/octopath-traveler-ii.jpg", plateformes: "Switch, PlayStation 5, PlayStation 4, PC", morceau: "Thème de Throné, la voleuse", auteur: "Yasunori Nishiki", yt: "https://youtu.be/HJ9OMKX8gKA?si=F66DwYBIDZ7ij2Dv" },
+      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Hide, Hideaway", auteur: "Masayoshi Soken", yt: "https://youtu.be/Cfdv3vkulwU?si=BVDzSCEClxWo5Tzb" },
       { titre: "Octopath Traveler II", jaquette: "jaquettes/jeux/octopath-traveler-ii.jpg", plateformes: "Switch, PlayStation 5, PlayStation 4, PC", morceau: "Boss Battle! (Critical Clash II)", auteur: "Yasunori Nishiki", yt: "https://youtu.be/0wrdwiR0pCo?si=I2_o5HkE56JiqUx_" },
+      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Find the Flame", auteur: "Masayoshi Soken", yt: "https://youtu.be/8RPnAc71fTU?si=zrddemxYdFcGl4W1" },
       { titre: "Octopath Traveler II", jaquette: "jaquettes/jeux/octopath-traveler-ii.jpg", plateformes: "Switch, PlayStation 5, PlayStation 4, PC", morceau: "A Sensational City (jour)", auteur: "Yasunori Nishiki", yt: "https://youtu.be/TfKTmoDxVNA?si=njCbi98gQCjvoc18" },
+      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "To Sail Forbidden Seas", auteur: "Masayoshi Soken", yt: "https://youtu.be/KwFacgW3eic?si=J8ZbE8kxHbeV3kus" },
       { titre: "Octopath Traveler II", jaquette: "jaquettes/jeux/octopath-traveler-ii.jpg", plateformes: "Switch, PlayStation 5, PlayStation 4, PC", morceau: "Combat contre Cait", auteur: "Yasunori Nishiki", yt: "https://youtu.be/BVNvsMNa8rw?si=l8ExG1EkTlFCtdH6" },
+      { titre: "Final Fantasy XVI", jaquette: "jaquettes/jeux/final-fantasy-xvi.jpg", plateformes: "PlayStation 5", morceau: "Ascension", auteur: "Masayoshi Soken", yt: "https://youtu.be/rogKdcO7t3A?si=lkpkKRkLAVO9mle9&t=174" },
       { titre: "Super Mario Bros. Wonder", jaquette: "jaquettes/jeux/super-mario-bros-wonder.jpg", plateformes: "Switch", morceau: "Overworld", auteur: "Koji Kondo, Shiho Fujii", yt: "https://youtu.be/2aKIa3w7_xA?si=zLlLqm5XQkuw1tyb" }
     ],
     // 2024 : exception voulue, 11 morceaux (6 pour Final Fantasy VII Rebirth, 3 pour Hades II).
     2024: [
       { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "⚠ Rufus's Welcoming Ceremony – Seventh, Ten Hut!", auteur: "Nobuo Uematsu (réarrangement)", yt: "https://youtu.be/n5bm1PzkQvA?si=RHwBhpDRbmYDDHkO" },
-      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Custom Valkyrie", auteur: "Square Enix", yt: "https://youtu.be/FLtkWHhS5zg?si=B0XLEZ82wed6DOqk" },
-      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "⚠ Welcome to the Gold Saucer", auteur: "Nobuo Uematsu (réarrangement)", yt: "https://youtu.be/3S3fohiuKik?si=wgL-kthgyooq0yzU" },
-      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Crimson Mare Mk II", auteur: "Square Enix", yt: "https://youtu.be/2HqghXR6I1Q?si=KH6dnfyvIqY0kr50" },
-      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Galian Beast", auteur: "Square Enix", yt: "https://youtu.be/YDEgixzoWrg?si=9C_D5FhkNKFFXacm&t=200" },
-      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "⚠ J-E-N-O-V-A – Tenacity", auteur: "Nobuo Uematsu (réarrangement)", yt: "https://youtu.be/e8r0092QnW4?si=LTmOyhlONNrbEqTl&t=300" },
       { titre: "Dragon Ball: Sparking! Zero", jaquette: "jaquettes/jeux/dragon-ball-sparking-zero.jpg", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Thème principal", auteur: "Bandai Namco", yt: "https://youtu.be/zYdZepTcoKg?si=6DXOx8hghwmDAefD" },
+      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Custom Valkyrie", auteur: "Square Enix", yt: "https://youtu.be/FLtkWHhS5zg?si=B0XLEZ82wed6DOqk" },
       { titre: "Tekken 8", jaquette: "jaquettes/jeux/tekken-8.jpg", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "My Last Stand", auteur: "Bandai Namco", yt: "https://youtu.be/9r3KK77vFgc?si=GlrkzGI9QnK-XD8e" },
+      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "⚠ Welcome to the Gold Saucer", auteur: "Nobuo Uematsu (réarrangement)", yt: "https://youtu.be/3S3fohiuKik?si=wgL-kthgyooq0yzU" },
       { titre: "Hades II", jaquette: "jaquettes/jeux/hades-ii.jpg", plateformes: "PC", morceau: "Death to Chronos", auteur: "Darren Korb", yt: "https://youtu.be/fNracXPHEic?si=nv7oc4hxS8-ooaHo" },
+      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Crimson Mare Mk II", auteur: "Square Enix", yt: "https://youtu.be/2HqghXR6I1Q?si=KH6dnfyvIqY0kr50" },
       { titre: "Hades II", jaquette: "jaquettes/jeux/hades-ii.jpg", plateformes: "PC", morceau: "Coral Crown", auteur: "Darren Korb", yt: "https://youtu.be/N7QSavYWEE0?si=e0-Gs33HpYhJx7wO&t=37" },
-      { titre: "Hades II", jaquette: "jaquettes/jeux/hades-ii.jpg", plateformes: "PC", morceau: "I Am Gonna Claw (Out Your Eyes then Drown You to Death)", auteur: "Darren Korb", yt: "https://youtu.be/cQFEcBIf8z0?si=N0YpsYMGNCVU6tob&t=40" }
+      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "Galian Beast", auteur: "Square Enix", yt: "https://youtu.be/YDEgixzoWrg?si=9C_D5FhkNKFFXacm&t=200" },
+      { titre: "Hades II", jaquette: "jaquettes/jeux/hades-ii.jpg", plateformes: "PC", morceau: "I Am Gonna Claw (Out Your Eyes then Drown You to Death)", auteur: "Darren Korb", yt: "https://youtu.be/cQFEcBIf8z0?si=N0YpsYMGNCVU6tob&t=40" },
+      { titre: "Final Fantasy VII Rebirth", jaquette: "jaquettes/jeux/final-fantasy-vii-rebirth.jpg", plateformes: "PlayStation 5", morceau: "⚠ J-E-N-O-V-A – Tenacity", auteur: "Nobuo Uematsu (réarrangement)", yt: "https://youtu.be/e8r0092QnW4?si=LTmOyhlONNrbEqTl&t=300" }
     ],
     // 2025 : exception voulue, 10 morceaux (7 pour Clair Obscur: Expedition 33).
     2025: [
       { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Lumière", auteur: "Lorien Testard (chant : Alice Duport-Percier)", yt: "https://youtu.be/zmvsw2ILX5k?si=ehdsWfbRLMrODMfB&t=52" },
       { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Spring Meadows – Get Up! For Lumière!", auteur: "Lorien Testard", yt: "https://youtu.be/SuPh-KSoFUU?si=SZ86t0gJsTmdcs4D&t=37" },
+      { titre: "Ghost of Yōtei", jaquette: "jaquettes/jeux/ghost-of-yotei.jpg", plateformes: "PlayStation 5", morceau: "Atsu's Theme", auteur: "Toma Otowa", yt: "https://youtu.be/UJZOm-8WiHI?si=Y92feTbMF9KYZdFP" },
       { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Flying Waters – Goblu", auteur: "Lorien Testard", yt: "https://youtu.be/oeFkb3LsmlQ?si=cY595-vlPlRyUZ4X" },
       { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Monoco", auteur: "Lorien Testard", yt: "https://youtu.be/RmniljXIWAw?si=O0oE8dYupd4Y6BXE" },
       { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Visages – Portrait Imparfait", auteur: "Lorien Testard", yt: "https://youtu.be/r6Nas0ft2ME?si=xKav-fKyM3xiY3G9&t=178" },
-      { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Paintress", auteur: "Lorien Testard", yt: "https://youtu.be/XVIVOoeocMY?si=sauTOH4QjYb4Nd2l&t=298" },
-      { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Une vie à t'aimer", auteur: "Lorien Testard", yt: "https://youtu.be/oEtmFgonY3E?si=9HIEePZrMoe4vCKO&t=87" },
-      { titre: "Ghost of Yōtei", jaquette: "jaquettes/jeux/ghost-of-yotei.jpg", plateformes: "PlayStation 5", morceau: "Atsu's Theme", auteur: "Toma Otowa", yt: "https://youtu.be/UJZOm-8WiHI?si=Y92feTbMF9KYZdFP" },
       { titre: "Kingdom Come: Deliverance II", jaquette: "jaquettes/jeux/kingdom-come-deliverance-ii.jpg", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Facing the Foe", auteur: "Jan Valta", yt: "https://youtu.be/ET2RllnOczE?si=7BVK_DDzcHvlInWs" },
-      { titre: "Mario Kart World", jaquette: "jaquettes/jeux/mario-kart-world.jpg", plateformes: "Switch 2", morceau: "Thème principal", auteur: "Nintendo", yt: "https://youtu.be/I-VUuq7zItM?si=YPAZJgNyCwE_IRfl&t=14" }
+      { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Paintress", auteur: "Lorien Testard", yt: "https://youtu.be/XVIVOoeocMY?si=sauTOH4QjYb4Nd2l&t=298" },
+      { titre: "Mario Kart World", jaquette: "jaquettes/jeux/mario-kart-world.jpg", plateformes: "Switch 2", morceau: "Thème principal", auteur: "Nintendo", yt: "https://youtu.be/I-VUuq7zItM?si=YPAZJgNyCwE_IRfl&t=14" },
+      { titre: "Clair Obscur: Expedition 33", jaquette: "jaquettes/jeux/clair-obscur-expedition-33.webp", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Une vie à t'aimer", auteur: "Lorien Testard", yt: "https://youtu.be/oEtmFgonY3E?si=9HIEePZrMoe4vCKO&t=87" }
     ],
     2026: [
-      { titre: "Grand Theft Auto VI", jaquette: "jaquettes/jeux/grand-theft-auto-vi.jpg", plateformes: "PlayStation 5, Xbox Series", morceau: "Flower in a Hurricane", auteur: "Justice (avec Tame Impala, SZA, King Gizzard & the Lizard Wizard)", yt: "https://youtu.be/5dPwBWvmcbQ?si=sdaxEuJ6zpocuNaY&t=64" },
-      { titre: "Fire Emblem: Fortune's Weave", jaquette: "jaquettes/jeux/fire-emblem-fortune-s-weave.jpg", plateformes: "Switch 2", morceau: "The Blaze – Cycle of the Sun", auteur: "Intelligent Systems", yt: "https://youtu.be/w17c4tGcqn0?si=jOiE_Wqhn3zBM1Vd&t=33" },
       { titre: "Pokémon Pokopia", jaquette: "jaquettes/jeux/pokemon-pokopia.jpg", plateformes: "Switch 2", morceau: "Thème de l'écran titre", auteur: "Game Freak", yt: "https://youtu.be/vfuET4m6fS0?si=ocYJYMVzcLvZWGqa" },
       { titre: "Phantom Blade Zero", jaquette: "jaquettes/jeux/phantom-blade-zero.jpg", plateformes: "PC, PlayStation 5", morceau: "Thème du menu principal", auteur: "S-Game", yt: "https://youtu.be/Y7r5SrBuQKA?si=2GwRYGUVIyduM7GX" },
       { titre: "Saros", jaquette: "jaquettes/jeux/saros.jpg", plateformes: "PlayStation 5", morceau: "Sun Is Forever", auteur: "Sam Slater, Shards", yt: "https://youtu.be/EkCfuekbLWY?si=xYlhqrr-fNmXUQl0&t=27" },
       { titre: "Arknights: Endfield", jaquette: "jaquettes/jeux/arknights-endfield.jpg", plateformes: "PC, PlayStation 5, iPhone, Android", morceau: "Thème de l'écran de connexion", auteur: "Hypergryph", yt: "https://youtu.be/x45mWhVNVzI?si=KapKC-znjJ-0WkDa" },
+      { titre: "Fire Emblem: Fortune's Weave", jaquette: "jaquettes/jeux/fire-emblem-fortune-s-weave.jpg", plateformes: "Switch 2", morceau: "The Blaze – Cycle of the Sun", auteur: "Intelligent Systems", yt: "https://youtu.be/w17c4tGcqn0?si=jOiE_Wqhn3zBM1Vd&t=33" },
       { titre: "Marathon", jaquette: "jaquettes/jeux/marathon.jpg", plateformes: "PC, PlayStation 5, Xbox Series", morceau: "Thème principal", auteur: "Bungie", yt: "https://youtu.be/vXUGvmm-QbA?si=pKLU0Hgq6YR1-P3P" },
-      { titre: "Mario Tennis Fever", jaquette: "jaquettes/jeux/mario-tennis-fever.webp", plateformes: "Switch 2", morceau: "Thème de l'écran titre", auteur: "Nintendo", yt: "https://youtu.be/och29RYVEWc?si=L7m6cphcZjjjWGiu" }
+      { titre: "Mario Tennis Fever", jaquette: "jaquettes/jeux/mario-tennis-fever.webp", plateformes: "Switch 2", morceau: "Thème de l'écran titre", auteur: "Nintendo", yt: "https://youtu.be/och29RYVEWc?si=L7m6cphcZjjjWGiu" },
+      { titre: "Grand Theft Auto VI", jaquette: "jaquettes/jeux/grand-theft-auto-vi.jpg", plateformes: "PlayStation 5, Xbox Series", morceau: "Flower in a Hurricane", auteur: "Justice (avec Tame Impala, SZA, King Gizzard & the Lizard Wizard)", yt: "https://youtu.be/5dPwBWvmcbQ?si=sdaxEuJ6zpocuNaY&t=64" }
     ]
   }
 };
