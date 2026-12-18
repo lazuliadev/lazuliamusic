@@ -1,0 +1,4 @@
+# Outils personnels : restent sur le PC, ne sont pas publiés sur GitHub Pages
+*.ps1
+*.bat
+jaquettes.txt

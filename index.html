@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une seule musique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0c0c10; --card:#18181f; --line:#ffffff1f; --txt:#f4f4f7; --mute:#a6a6b3; --acc:#ffcf4a; --acc2:#ffcf4a;
+    --titre:"Bricolage Grotesque", Inter, system-ui, sans-serif; --rayon:16px; --ombre:0 18px 40px #00000080;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--bg); }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; background:transparent; color:var(--txt); -webkit-font-smoothing:antialiased; min-height:100vh; }
+  main { position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:22px 20px 0; min-height:100vh; display:flex; flex-direction:column; }
+  h1, h2, h3, .big, .marque { font-family:var(--titre); }
+  .sub { color:var(--mute); margin:0 0 22px; }
+  svg.ic { width:1em; height:1em; flex:none; }
+  .court { display:none; }
+
+  /* Fond d'ambiance : la pochette en cours, très floue, colore toute la page */
+  #ambiance { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  #ambiance div { position:absolute; inset:-15%; background-size:cover; background-position:center; filter:blur(70px) saturate(1.4); opacity:0; transition:opacity 1.2s ease; }
+  #ambiance div.vu { opacity:.38; }
+  #ambiance::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%, #0c0c1000 0%, #0c0c10b3 55%, var(--bg) 100%); }
+
+  /* Boutons */
+  button { font:inherit; border:0; border-radius:999px; padding:12px 22px; cursor:pointer; background:var(--acc); color:#16130a; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .15s, box-shadow .2s, background .2s, opacity .2s; }
+  button:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 8px 24px #ffcf4a40; }
+  button:active:not(:disabled) { transform:translateY(0) scale(.98); }
+  button:disabled { opacity:.35; cursor:default; }
+  button .fl { transition:transform .2s; }
+  button:hover:not(:disabled) .fl { transform:translateX(3px); }
+  button.ghost { background:#ffffff0d; border:1px solid var(--line); color:var(--txt); font-weight:600; backdrop-filter:blur(10px); }
+  button.ghost:hover:not(:disabled) { background:#ffffff1a; box-shadow:none; }
+  button.lien { background:none; color:var(--mute); font-weight:500; padding:8px 12px; text-decoration:underline; text-underline-offset:3px; }
+  button.lien:hover:not(:disabled) { color:var(--txt); box-shadow:none; transform:none; }
+
+  /* En-tête */
+  .entete { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+  .marque { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; letter-spacing:-.3px; }
+  .marque small { font-family:Inter, sans-serif; font-weight:500; font-size:.8rem; color:var(--mute); border:1px solid var(--line); border-radius:999px; padding:3px 10px; letter-spacing:0; }
+  .logo { width:34px; height:34px; border-radius:10px; background:var(--acc); display:flex; align-items:flex-end; justify-content:center; gap:3px; padding:8px 7px; }
+  .logo i { width:4px; background:#16130a; border-radius:2px; }
+  .logo i:nth-child(1) { height:45%; } .logo i:nth-child(2) { height:100%; } .logo i:nth-child(3) { height:70%; }
+  .nav { display:flex; gap:8px; }
+  .nav button { padding:10px 16px; font-size:.9rem; }
+
+  /* Titre d'écran : grande année + frise de progression */
+  .tete { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:10px; }
+  .big { font-size:clamp(3rem, 9vw, 5.6rem); font-weight:800; letter-spacing:-.04em; margin:0; line-height:.9; font-variant-numeric:tabular-nums; }
+  .big.moyen { font-size:clamp(2.2rem, 6vw, 3.6rem); }
+  .puce { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600; color:var(--txt); background:#ffffff12; border:1px solid var(--line); border-radius:999px; padding:6px 12px; white-space:nowrap; }
+  .puce b { color:var(--acc); }
+  .progress { position:relative; height:4px; background:#ffffff14; border-radius:2px; margin:18px 0 10px; }
+  .progress div { position:absolute; inset:0 auto 0 0; background:var(--acc); border-radius:2px; transition:width .6s ease; }
+  .progress div::after { content:""; position:absolute; right:-5px; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 4px #ffcf4a33, 0 0 16px var(--acc); }
+
+  /* Pochettes */
+  .grid.pochettes { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px; margin-bottom:26px; }
+  .card { cursor:pointer; }
+  .tuile { position:relative; aspect-ratio:3 / 4; overflow:hidden; border-radius:var(--rayon); background:var(--card); box-shadow:0 10px 30px #00000066; outline:3px solid transparent; outline-offset:4px; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, outline-color .2s, filter .35s; }
+  .tuile:hover { transform:translateY(-6px); box-shadow:var(--ombre); }
+  .tuile .fond { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:18px 14px 96px; text-align:center; font-family:var(--titre); font-weight:800; font-size:1.3rem; line-height:1.1; color:#ffffffd9; }
+  .tuile .cover { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+  .tuile:hover .cover, .tuile.joue .cover { transform:scale(1.06); }
+  .tuile::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px #ffffff1a; pointer-events:none; }
+  .tuile .badges { position:absolute; top:12px; left:12px; right:64px; display:flex; flex-wrap:wrap; gap:6px; z-index:2; }
+  .tuile .badge { display:none; align-items:center; gap:6px; font-size:.72rem; font-weight:700; color:#16130a; border-radius:999px; padding:5px 10px; white-space:nowrap; box-shadow:0 4px 12px #0006; }
+  .tuile.joue .b-joue { display:inline-flex; background:var(--acc); }
+  .tuile.sel .b-sel { display:inline-flex; background:var(--txt); }
+  .eq { display:inline-flex; align-items:flex-end; gap:2px; height:10px; }
+  .eq i { width:2px; height:100%; background:currentColor; border-radius:1px; animation:eq .9s ease-in-out infinite; transform-origin:bottom; }
+  .eq i:nth-child(2) { animation-delay:-.3s; } .eq i:nth-child(3) { animation-delay:-.6s; }
+  @keyframes eq { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
+  .tuile .listen { position:absolute; top:10px; right:10px; z-index:2; width:46px; height:46px; padding:0; border-radius:50%; background:#0c0c10a6; color:var(--txt); backdrop-filter:blur(8px); border:1px solid #ffffff26; opacity:.92; }
+  .tuile .listen svg { width:16px; height:16px; }
+  .tuile .listen:hover { background:var(--acc); color:#16130a; box-shadow:0 6px 18px #0008; }
+  .tuile.joue .listen { background:var(--acc); color:#16130a; border-color:transparent; }
+  .tuile .infos { position:absolute; left:0; right:0; bottom:0; z-index:1; padding:46px 14px 14px; background:linear-gradient(180deg, #08080b00 0%, #08080bcc 38%, #08080bf2 100%); display:flex; flex-direction:column; gap:3px; }
+  .tuile .infos .m { font-weight:700; font-size:.98rem; line-height:1.2; color:#fff; }
+  .tuile .infos .t { font-weight:500; font-size:.8rem; color:#d9d9e1; }
+  .tuile .infos .a { font-size:.74rem; color:var(--mute); }
+  .tuile .infos .y { font-size:.72rem; font-weight:700; color:var(--acc); letter-spacing:.5px; }
+  .tuile .etat { font-size:.74rem; font-weight:600; color:var(--acc); }
+  .etat:empty { display:none; }
+  .prog { position:absolute; left:0; right:0; bottom:0; z-index:2; height:4px; background:#ffffff26; visibility:hidden; }
+  .prog i { display:block; height:100%; width:0; background:var(--acc); box-shadow:0 0 10px var(--acc); }
+  .card.joue .prog { visibility:visible; }
+  .tuile.sel { outline-color:var(--txt); }
+  .tuile.joue { outline-color:var(--acc); box-shadow:0 0 0 1px var(--acc), 0 20px 50px #ffcf4a2e; }
+  /* Une fois un choix fait, les autres pochettes passent au second plan */
+  .a-choix .tuile:not(.sel):not(.joue):not(:hover) { filter:saturate(.45) brightness(.6); }
+  .card.cachee { display:none !important; }
+  .card.apparait { animation:apparait .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes apparait { from { opacity:0; transform:translateY(22px) scale(.94); filter:blur(8px); } to { opacity:1; transform:none; filter:none; } }
+  main.decouverte .listen { display:none; }
+  main.decouverte .card { cursor:default; }
+  main.decouverte .tuile:hover { transform:none; }
+  main.decouverte { cursor:pointer; min-height:100vh; }
+
+  /* Barre d'actions en bas, en verre dépoli */
+  .actions { position:sticky; bottom:0; z-index:5; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:auto -20px 0; padding:16px 20px; background:#0c0c10b8; backdrop-filter:blur(18px) saturate(1.3); border-top:1px solid var(--line); }
+  .actions .sub { margin:0; }
+  #valider { padding:13px 28px; font-size:1rem; }
+
+  /* Accueil */
+  .hero { text-align:center; padding:56px 0 34px; }
+  .hero h1 { font-size:clamp(2.8rem, 8vw, 5.4rem); font-weight:800; letter-spacing:-.04em; line-height:.95; margin:18px 0 14px; }
+  .hero h1 span { color:var(--acc); }
+  .hero p { color:var(--mute); font-size:1.08rem; max-width:560px; margin:0 auto; line-height:1.5; }
+  .hero .logo { width:52px; height:52px; border-radius:16px; margin:0 auto; padding:12px 11px; gap:4px; }
+  .hero .logo i { width:6px; animation:eq 1.1s ease-in-out infinite; transform-origin:bottom; }
+  .hero .logo i:nth-child(2) { animation-delay:-.35s; } .hero .logo i:nth-child(3) { animation-delay:-.7s; }
+  .home { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .theme { position:relative; height:300px; border-radius:22px; overflow:hidden; background:var(--card); box-shadow:var(--ombre); outline:1px solid var(--line); transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .theme:hover { transform:translateY(-6px); box-shadow:0 26px 60px #000a; }
+  .mosaique { position:absolute; inset:-30px -60px; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; transform:rotate(-8deg); opacity:.55; transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+  .theme:hover .mosaique { transform:rotate(-8deg) scale(1.06); opacity:.75; }
+  .mosaique img, .mosaique span { width:100%; aspect-ratio:3 / 4; object-fit:cover; border-radius:10px; display:block; }
+  .theme .voile { position:absolute; inset:0; background:linear-gradient(180deg, #0c0c1033 0%, #0c0c10e6 70%); }
+  .theme .contenu { position:absolute; left:24px; right:24px; bottom:22px; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+  .theme h2 { margin:0 0 6px; font-size:1.9rem; font-weight:800; letter-spacing:-.02em; }
+  .theme .etat-partie { color:var(--mute); font-size:.9rem; }
+  .theme .go { width:52px; height:52px; border-radius:50%; background:var(--acc); color:#16130a; display:flex; align-items:center; justify-content:center; flex:none; transition:transform .25s; }
+  .theme:hover .go { transform:scale(1.08) translateX(2px); }
+  .theme .go svg { width:22px; height:22px; }
+  .pied { text-align:center; margin:28px 0 40px; }
+  .alerte { max-width:620px; margin:0 auto 24px; padding:12px 16px; border-radius:12px; background:#ff5c5c1f; border:1px solid #ff5c5c55; color:#ffd0d0; text-align:center; }
+
+  /* Duel */
+  .duel { display:grid; grid-template-columns:minmax(0, 300px) auto minmax(0, 300px); justify-content:center; align-items:center; gap:34px; margin:22px 0 26px; }
+  .vs { width:68px; height:68px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--titre); font-weight:800; font-size:1.4rem; color:#16130a; background:var(--acc); box-shadow:0 0 0 8px #ffcf4a22, 0 0 40px #ffcf4a66; }
+  .points { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .points i { width:22px; height:4px; border-radius:2px; background:#ffffff1f; }
+  .points i.fait { background:var(--acc); }
+  .points i.ici { background:var(--txt); }
+
+  .consigne { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .consigne .sub { margin-bottom:0; }
+  button.petit { padding:8px 14px; font-size:.85rem; }
+  .grid.pochettes { margin-top:18px; }
+  .exempts { margin-top:10px; }
+  .exempts summary { cursor:pointer; color:var(--acc); font-weight:600; font-size:.9rem; padding:6px 0; width:max-content; }
+  .exempts .recap { padding:10px 0 0; }
+
+  /* Champion */
+  .champion { display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 0 20px; }
+  .champion .halo { position:relative; width:min(320px, 78vw); margin:26px 0 10px; }
+  .champion .halo::before { content:""; position:absolute; inset:-40px; border-radius:50%; background:radial-gradient(circle, #ffcf4a55 0%, #ffcf4a00 65%); animation:halo 3s ease-in-out infinite; }
+  @keyframes halo { 0%,100% { opacity:.6; transform:scale(.95); } 50% { opacity:1; transform:scale(1.05); } }
+  .champion .tuile { cursor:default; outline-color:var(--acc); }
+  .couronne { font-family:var(--titre); font-weight:800; color:var(--acc); letter-spacing:4px; text-transform:uppercase; font-size:.85rem; }
+  .recap-titre { font-size:1.4rem; margin:34px 0 14px; }
+  .recap { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:12px; padding-bottom:40px; }
+  .recap div { display:flex; gap:10px; align-items:center; background:#ffffff0a; border:1px solid var(--line); border-radius:12px; padding:8px; min-width:0; }
+  .recap img, .recap span.vide { width:40px; height:54px; object-fit:cover; border-radius:6px; flex:none; background:#ffffff14; }
+  .recap p { margin:0; font-size:.78rem; color:var(--mute); min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .recap p b { display:block; color:var(--acc); font-size:.72rem; }
+  .recap p em { display:block; font-style:normal; color:var(--txt); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .recap div.gagnant { border-color:var(--acc); background:#ffcf4a14; }
+
+  /* Confirmation */
+  .confirmation { position:fixed; inset:0; background:#000000a6; backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:10; animation:fondu .2s ease; }
+  .confirmation .boite { background:#1b1b23; border:1px solid var(--line); border-radius:20px; padding:26px 28px; max-width:360px; margin:16px; text-align:center; box-shadow:var(--ombre); animation:apparait .3s cubic-bezier(.2,.8,.2,1); }
+  .confirmation .boite p { margin:0 0 20px; font-size:1.05rem; line-height:1.4; }
+  .confirmation .boite div { display:flex; gap:10px; justify-content:center; }
+  @keyframes fondu { from { opacity:0; } }
+
+  #yt-cache { position:fixed; left:-10000px; top:0; width:200px; height:200px; }
+
+  @media (hover:none) { .tuile:hover, .theme:hover { transform:none; } .tuile:hover .cover { transform:none; } }
+  @media (max-width:640px) {
+    main { padding:14px 14px 0; }
+    .entete { margin-bottom:18px; }
+    .marque small { display:none; }
+    .nav button { padding:9px 13px; font-size:.82rem; }
+    .grid.pochettes { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+    .tuile .fond { font-size:1rem; padding-bottom:84px; }
+    .tuile .infos { padding:34px 10px 10px; }
+    .tuile .infos .m { font-size:.86rem; }
+    .tuile .listen { width:44px; height:44px; top:6px; right:6px; }
+    .tuile .badges { top:8px; left:8px; right:54px; }
+    .tuile .badge { font-size:.66rem; padding:4px 8px; }
+    .actions { margin:auto -14px 0; padding:12px 14px; }
+    .actions { flex-wrap:nowrap; }
+    .actions button { padding:12px 16px; }
+    .actions .sub { font-size:.85rem; }
+    .nav .txt, .actions .txt { display:none; }
+    .actions .court { display:inline; }
+    .nav button { width:44px; height:44px; padding:0; }
+    .entete { flex-wrap:nowrap; }
+    .home { grid-template-columns:1fr; }
+    .theme { height:210px; }
+    .hero { padding:30px 0 24px; }
+    .duel { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:14px; }
+    .duel .vs { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="ambiance" aria-hidden="true"><div></div><div></div></div>
+<main id="app"></main>
+<div id="yt-cache"></div><!-- lecteur YouTube invisible -->
+
+<script src="data/jeux.js"></script>
+<script src="data/animes.js"></script>
+<script>
+const THEMES = { jeux: window.THEME_JEUX, animes: window.THEME_ANIMES };
+const app = document.getElementById("app");
+let theme = null, s = null; // s = état de la partie en cours
+
+// ---------- Sauvegarde ----------
+const cle = () => "une-seule-musique-" + theme.id;
+const sauver = () => localStorage.setItem(cle(), JSON.stringify(s));
+const anneesDisponibles = () => Object.keys(theme.annees).map(Number).filter(a => a >= 1980 && a <= 2026).sort((a, b) => a - b);
+// Recharge la partie sauvegardée, en l'adaptant si les listes ont changé depuis
+// (années ajoutées, morceaux retirés). Une partie qu'on ne peut pas adapter est abandonnée.
+function charger() {
+  let x;
+  try { x = JSON.parse(localStorage.getItem(cle())); } catch { return null; }
+  if (!x || !x.choix) return null;
+  const valide = a => theme.annees[a] && Number.isInteger(x.choix[a]) && x.choix[a] < theme.annees[a].length;
+  if (x.phase === "choix") {
+    x.annees = anneesDisponibles();
+    Object.keys(x.choix).forEach(a => { if (!valide(a)) delete x.choix[a]; });
+    const premiere = x.annees.findIndex(a => !(a in x.choix));
+    x.idx = Math.min(x.idx || 0, premiere === -1 ? x.annees.length - 1 : premiere);
+    return x;
+  }
+  return x.annees.every(valide) ? x : null;
+}
+function nouvellePartie() {
+  const annees = anneesDisponibles();
+  s = { phase: "choix", annees, idx: 0, choix: {}, tour: [], suivants: [], match: 0, numTour: 1 };
+  decouverte = {};
+  sauver();
+}
+
+// ---------- Utilitaires ----------
+const melanger = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const morceau = (annee, i) => ({ ...theme.annees[annee][i], annee });
+// Les marques ⚠ des fichiers de données servent à préparer les listes : on ne les montre pas en jeu.
+const sansMarque = t => String(t || "").replace(/⚠\uFE0F?\s*/g, "").trim();
+// Nom affiché pour une année (ex. 1983 → « 1983 et avant » si le thème le précise)
+const nomAnnee = a => (theme.libelles && theme.libelles[a]) || a;
+
+// Icônes (traits simples, couleur du texte)
+const svg = (d, plein) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${plein ? `fill="currentColor"` : `fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`}>${d}</svg>`;
+const ICONES = {
+  lire: svg('<path d="M7 4.5v15l12.5-7.5z"/>', true),
+  stop: svg('<rect x="6" y="6" width="12" height="12" rx="2"/>', true),
+  chercher: svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+  maison: svg('<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>'),
+  refaire: svg('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>'),
+  fleche: svg('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>'),
+  retour: svg('<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>'),
+  coche: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  grille: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+  trophee: svg('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>')
+};
+const EQ = `<span class="eq"><i></i><i></i><i></i></span>`;
+
+// Fond d'ambiance : la pochette donnée, floue, en fondu enchaîné sur deux calques
+const calques = document.querySelectorAll("#ambiance div");
+let calqueActif = 0, ambianceActuelle = "";
+function ambiance(m) {
+  const src = m && m.jaquette ? m.jaquette : "";
+  if (src === ambianceActuelle) return;
+  ambianceActuelle = src;
+  calques[calqueActif].classList.remove("vu");
+  if (!src) return;
+  calqueActif = 1 - calqueActif;
+  calques[calqueActif].style.backgroundImage = `url("${src.replace(/"/g, "%22")}")`;
+  calques[calqueActif].classList.add("vu");
+}
+
+// Tuile « pochette » de l'écran de choix : la jaquette remplit le bloc, les textes sont en bas.
+// Sans jaquette (ou si le fichier manque), un aplat coloré propre au jeu affiche son titre.
+function teinte(t) { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+function tuile(m, attrs = "", avecAnnee = false, classe = "") {
+  const jaq = m.jaquette ? `<img class="cover" src="${esc(m.jaquette)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  const ok = videoYoutube(m.yt);
+  return `<div class="card tuile ${classe}" ${attrs} data-m="${esc(JSON.stringify(m))}" title="${esc(m.plateformes || "")}">
+    <div class="fond" style="background:hsl(${teinte(m.titre)} 32% 26%)">${esc(m.titre)}</div>
+    ${jaq}
+    <div class="badges"><span class="badge b-joue">${EQ} En écoute</span><span class="badge b-sel">${ICONES.coche} Ton choix</span></div>
+    <button class="listen" aria-label="${ok ? "Écouter" : "Chercher sur YouTube"}">${ok ? ICONES.lire : ICONES.chercher}</button>
+    <div class="infos">
+      ${avecAnnee ? `<div class="y">${m.sortie || m.annee}</div>` : ""}
+      <div class="m">${esc(sansMarque(m.morceau))}</div>
+      <div class="t">${esc(m.titre)}</div>
+      <div class="a">${esc(m.auteur || "")}</div>
+      <div class="etat"></div>
+    </div>
+    <div class="prog"><i></i></div>
+  </div>`;
+}
+// Icône du bouton d'écoute : lecture ou stop.
+function libelleEcoute(c, joue) {
+  const b = c.querySelector(".listen");
+  if (!videoYoutube(JSON.parse(c.dataset.m).yt)) return;
+  b.innerHTML = joue ? ICONES.stop : ICONES.lire;
+  b.setAttribute("aria-label", joue ? "Stop" : "Écouter");
+}
+
+// yt peut être un identifiant ("abc123XYZ_-") ou un lien complet
+// (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…, avec ou sans &t=90 ou ?t=1m30s pour démarrer plus loin).
+function videoYoutube(yt) {
+  if (!yt) return null;
+  yt = String(yt).trim();
+  const id = (yt.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || yt.match(/^([\w-]{11})$/) || [])[1];
+  if (!id) return null;
+  const t = (yt.match(/[?&](?:t|start)=([\dhms]+)/) || [])[1];
+  let debut = 0;
+  if (t) {
+    if (/^\d+$/.test(t)) debut = Number(t);
+    else { const p = t.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/); debut = (+p[1] || 0) * 3600 + (+p[2] || 0) * 60 + (+p[3] || 0); }
+  }
+  return { id, debut };
+}
+
+// ---------- Lecteur YouTube caché ----------
+// Un seul lecteur, invisible, piloté par le site. On n'entend qu'un morceau à la fois.
+const DUREE_DECOUVERTE = 15, DUREE_REECOUTE = 0 /* 0 = morceau en entier */, DUREE_SANS_EXTRAIT = 3;
+let lecteur = null, lecteurPret;
+const ytPret = new Promise(r => lecteurPret = r);
+// L'API YouTube n'est chargée qu'ici, une fois ce signal en place : chargée plus tôt, elle pouvait
+// être prête avant que le site l'écoute (le lecteur n'était alors jamais créé → « lecteur non chargé »).
+window.onYouTubeIframeAPIReady = () => {
+  if (lecteur) return;
+  lecteur = new YT.Player("yt-cache", {
+    width: 200, height: 200, host: "https://www.youtube-nocookie.com",
+    playerVars: { controls: 0, playsinline: 1, disablekb: 1 },
+    events: {
+      onReady: () => lecteurPret(),
+      onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) demarrerChrono(); else if (e.data === YT.PlayerState.ENDED && lecture.chrono) terminer(); },
+      onError: e => indisponible(e.data)
+    }
+  });
+};
+if (window.YT && YT.Player) window.onYouTubeIframeAPIReady();
+else document.head.appendChild(Object.assign(document.createElement("script"), { src: "https://www.youtube.com/iframe_api" }));
+const lecture = { carte: null, duree: 0, chrono: null, secours: null, fin: null, jeton: 0 };
+
+// Joue le morceau m pendant `duree` secondes (0 = jusqu'à la fin de la vidéo), sur la tuile carteEl, puis appelle fin().
+// depuisDebut : ignore le minutage du lien (t=…) et part du début de la vidéo.
+function jouer(m, carteEl, duree, fin, depuisDebut = false) {
+  arreter();
+  const jeton = lecture.jeton;
+  Object.assign(lecture, { carte: carteEl, duree, fin });
+  carteEl.classList.add("joue");
+  libelleEcoute(carteEl, true);
+  ambiance(m);
+  const v = videoYoutube(m.yt);
+  if (v && depuisDebut) v.debut = 0;
+  if (!v) { etat("Pas d'extrait"); demarrerChrono(DUREE_SANS_EXTRAIT); return; }
+  etat("Chargement…");
+  lecture.fondu = v.debut > 0; // démarrage en cours de morceau → fondu d'ouverture
+  ytPret.then(() => {
+    if (jeton !== lecture.jeton) return;
+    lecteur.unMute();
+    lecteur.setVolume(lecture.fondu ? 0 : 100);
+    lecteur.loadVideoById({ videoId: v.id, startSeconds: v.debut });
+  });
+  lecture.secours = setTimeout(() => indisponible(lecteur ? "délai" : "lecteur"), 8000); // la vidéo n'a pas démarré
+}
+function etat(txt) { if (lecture.carte) lecture.carte.querySelector(".etat").textContent = txt; }
+// La raison est affichée sous « Extrait indisponible » pour aider à comprendre ce qui bloque.
+const RAISONS = {
+  2: "lien YouTube invalide", 5: "erreur du lecteur YouTube", 100: "vidéo supprimée ou privée",
+  101: "intégration refusée par la vidéo", 150: "intégration refusée par la vidéo",
+  153: "YouTube refuse la page (ouvre le site par lancer.bat)",
+  "délai": "YouTube ne répond pas (connexion, bloqueur de pub ?)",
+  "lecteur": "lecteur YouTube non chargé (connexion, bloqueur de pub ?)"
+};
+function indisponible(code) {
+  if (!lecture.carte || lecture.chrono) return;
+  etat("Extrait indisponible" + (code !== undefined ? ` — ${RAISONS[code] || "erreur " + code}` : ""));
+  console.warn("Extrait indisponible", code);
+  demarrerChrono(DUREE_SANS_EXTRAIT);
+}
+// Le compte à rebours ne part qu'au vrai démarrage du son (le chargement ne compte pas).
+function demarrerChrono(duree) {
+  if (!lecture.carte || lecture.chrono) return;
+  clearTimeout(lecture.secours);
+  if (!duree) etat("");
+  if (!duree && lecture.fondu) monterVolume();
+  // Écoute sans limite, ou morceau plus court que la durée prévue : c'est la fin de la vidéo qui arrête tout.
+  const entier = !duree && !lecture.duree;
+  const reste = duree ? 0 : lecteur.getDuration() - lecteur.getCurrentTime();
+  const court = reste > 0 && (entier || reste < lecture.duree);
+  const d = duree || (court ? reste : lecture.duree);
+  const barre = lecture.carte.querySelector(".prog i");
+  barre.style.transition = "none"; barre.style.width = "0"; void barre.offsetWidth;
+  if (d) { barre.style.transition = `width ${d}s linear`; barre.style.width = "100%"; }
+  if (entier) { lecture.chrono = -1; return; } // pas de minuterie : on attend la fin de la vidéo (ou Stop)
+  lecture.chrono = setTimeout(terminer, (court ? d + 3 : d) * 1000); // +3 s : secours si la fin n'est pas signalée
+  // Coupure à la fin de l'extrait : fondu de fermeture sur les dernières DUREE_FONDU secondes.
+  if (!duree && !court) lecture.fermeture = setTimeout(baisserVolume, Math.max(0, d - DUREE_FONDU) * 1000);
+}
+function terminer() { const f = lecture.fin; arreter(); if (f) f(); }
+// Fondu d'ouverture : le volume passe de 0 à 100 en DUREE_FONDU secondes.
+const DUREE_FONDU = 0.5;
+function monterVolume() {
+  clearInterval(lecture.volume);
+  const t0 = performance.now();
+  lecture.volume = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / (DUREE_FONDU * 1000));
+    lecteur.setVolume(Math.round(100 * k));
+    if (k >= 1) clearInterval(lecture.volume);
+  }, 25);
+}
+// Fondu de fermeture : le volume passe de son niveau actuel à 0 en DUREE_FONDU secondes.
+function baisserVolume() {
+  clearInterval(lecture.volume);
+  const v0 = lecteur.getVolume(), t0 = performance.now();
+  lecture.volume = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / (DUREE_FONDU * 1000));
+    lecteur.setVolume(Math.round(v0 * (1 - k)));
+    if (k >= 1) clearInterval(lecture.volume);
+  }, 25);
+}
+// Arrête tout. La prochaine écoute repartira du début.
+function arreter() {
+  lecture.jeton++;
+  clearInterval(lecture.volume); lecture.fondu = false;
+  clearTimeout(lecture.chrono); clearTimeout(lecture.secours); clearTimeout(lecture.fermeture);
+  lecture.chrono = lecture.secours = null;
+  if (lecteur && lecteur.stopVideo) lecteur.stopVideo();
+  const c = lecture.carte;
+  if (c) {
+    c.classList.remove("joue");
+    libelleEcoute(c, false);
+    c.querySelector(".etat").textContent = "";
+    const barre = c.querySelector(".prog i"); barre.style.transition = "none"; barre.style.width = "0";
+  }
+  lecture.carte = lecture.fin = null;
+}
+
+// Bouton « Écouter » / « Stop ». Phase de capture : le clic n'atteint pas la tuile
+// (sinon « Écouter » sélectionnerait le morceau, ou voterait dans un duel).
+app.addEventListener("click", e => {
+  const b = e.target.closest(".listen");
+  if (!b) return;
+  e.stopPropagation();
+  const c = b.closest(".card"), m = JSON.parse(c.dataset.m);
+  if (lecture.carte === c) { arreter(); return; }
+  if (!videoYoutube(m.yt)) {
+    window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(m.titre + " " + sansMarque(m.morceau)), "_blank", "noopener");
+    return;
+  }
+  // Pendant le choix de l'année, la réécoute part du début de la vidéo (l'extrait de découverte a déjà fait entendre le passage marquant).
+  jouer(m, c, DUREE_REECOUTE, null, s && s.phase === "choix");
+}, true);
+
+// ---------- Découverte des tuiles une par une ----------
+let decouverte = {};
+function montrerSuivant() {
+  const cartes = app.querySelectorAll(".card[data-i]");
+  if (decouverte.vu >= cartes.length) { finDecouverte(); return; }
+  const c = cartes[decouverte.vu++];
+  c.classList.remove("cachee");
+  c.classList.add("apparait");
+  c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  jouer(JSON.parse(c.dataset.m), c, DUREE_DECOUVERTE, montrerSuivant);
+}
+function finDecouverte() {
+  arreter();
+  decouverte.fini = true;
+  app.classList.remove("decouverte");
+  const tout = document.getElementById("tout");
+  if (tout) tout.remove();
+  const sub = app.querySelector(".sub");
+  if (sub) sub.textContent = `Choisis ta musique préférée — le bouton ▶ permet de réécouter.`;
+}
+// Bouton « Tout présenter » : affiche d'un coup les pochettes pas encore vues, sans musique.
+function toutPresenter() {
+  decouverte.passage = false;
+  app.querySelectorAll(".card.cachee").forEach((c, i) => {
+    c.classList.remove("cachee");
+    c.classList.add("apparait");
+    c.style.animationDelay = `${i * 60}ms`;
+  });
+  finDecouverte();
+}
+// Pendant la découverte, un clic n'importe où (hors boutons) passe au morceau suivant.
+document.addEventListener("click", e => {
+  if (!app.classList.contains("decouverte") || e.target.closest("button")) return;
+  if (e.timeStamp <= decouverte.debut) return; // le clic qui a ouvert l'écran ne compte pas
+  if (decouverte.passage) return; // fondu déjà en cours
+  // Morceau en train de jouer : fondu de fermeture de DUREE_FONDU s avant de passer au suivant.
+  const enLecture = lecture.carte && lecteur && lecteur.getPlayerState && lecteur.getPlayerState() === YT.PlayerState.PLAYING;
+  if (!enLecture) { montrerSuivant(); return; }
+  const d = decouverte;
+  d.passage = true;
+  clearTimeout(lecture.chrono); clearTimeout(lecture.fermeture); clearTimeout(lecture.secours);
+  lecture.chrono = -1; lecture.fin = null; // plus rien ne doit déclencher la suite pendant le fondu
+  baisserVolume();
+  setTimeout(() => {
+    d.passage = false;
+    if (decouverte === d && app.classList.contains("decouverte")) montrerSuivant();
+  }, DUREE_FONDU * 1000);
+});
+
+// ---------- Écrans ----------
+// Où en est la partie enregistrée d'un thème (affiché sur l'accueil)
+function etatPartie(id) {
+  let x; try { x = JSON.parse(localStorage.getItem("une-seule-musique-" + id)); } catch { x = null; }
+  if (!x || !x.choix) return "Nouvelle partie";
+  if (x.phase === "choix") return Object.keys(x.choix).length ? `Reprendre · année ${x.annees[x.idx] || ""}` : "Nouvelle partie";
+  if (x.phase === "tournoi") return "Reprendre · tournoi en cours";
+  return "Champion désigné · voir le résultat";
+}
+// Quelques pochettes du thème, tirées au hasard, pour la mosaïque de l'accueil
+function mosaique(th) {
+  const vues = new Set(), imgs = [];
+  Object.values(th.annees).flat().forEach(m => { if (m.jaquette && !vues.has(m.jaquette)) { vues.add(m.jaquette); imgs.push(m.jaquette); } });
+  const choix = melanger(imgs).slice(0, 15);
+  while (choix.length < 15) choix.push(null);
+  return choix.map((src, i) => src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createElement('span'))">`
+    : `<span style="background:hsl(${(i * 47) % 360} 30% 22%)"></span>`).join("");
+}
+function ecranAccueil() {
+  arreter();
+  ambiance(null);
+  app.classList.remove("decouverte");
+  theme = null;
+  app.innerHTML = `<section class="hero">
+      <div class="logo"><i></i><i></i><i></i></div>
+      <h1>Une seule <span>musique</span></h1>
+      <p>Une année après l'autre, choisis ton morceau préféré. Ensuite, place au tournoi : il n'en restera qu'un.</p>
+    </section>
+    ${location.protocol === "file:" ? `<p class="alerte">Le site est ouvert directement depuis le fichier : YouTube refuse alors de lire les musiques. Lance plutôt <b>lancer.bat</b>.</p>` : ""}
+    <div class="home">
+      ${Object.entries(THEMES).map(([id, th]) => `<div class="card theme" data-theme="${id}" role="button" tabindex="0" aria-label="${esc(th.nom)}">
+        <div class="mosaique" aria-hidden="true">${mosaique(th)}</div>
+        <div class="voile"></div>
+        <div class="contenu"><div><h2>${esc(th.nom)}</h2><div class="etat-partie">${etatPartie(id)}</div></div><span class="go">${ICONES.fleche}</span></div>
+      </div>`).join("")}
+    </div>
+    <p class="pied"><button class="lien" id="reset-tout">Réinitialiser les parties</button></p>`;
+  document.getElementById("reset-tout").onclick = () => demander("Effacer les parties en cours (jeux vidéo et animés) ?", () => {
+    Object.keys(THEMES).forEach(id => localStorage.removeItem("une-seule-musique-" + id));
+    decouverte = {};
+    ecranAccueil();
+    const b = document.getElementById("reset-tout");
+    b.textContent = "Parties réinitialisées ✓"; b.disabled = true;
+  });
+  app.querySelectorAll("[data-theme]").forEach(el => {
+    el.onclick = () => {
+      theme = THEMES[el.dataset.theme];
+      s = charger();
+      if (!s) nouvellePartie();
+      afficher();
+    };
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } };
+  });
+}
+
+function entete() {
+  return `<header class="entete">
+    <div class="marque"><span class="logo"><i></i><i></i><i></i></span>Une seule musique <small>${esc(theme.nom)}</small></div>
+    <div class="nav"><button class="ghost" id="accueil" aria-label="Accueil">${ICONES.maison}<span class="txt"> Accueil</span></button>
+    <button class="ghost" id="reset" aria-label="Recommencer">${ICONES.refaire}<span class="txt"> Recommencer</span></button></div></header>`;
+}
+function brancherEntete() {
+  document.getElementById("accueil").onclick = ecranAccueil;
+  document.getElementById("reset").onclick = () => demander("Effacer cette partie et recommencer ?", () => { nouvellePartie(); afficher(); });
+}
+
+// Confirmation affichée dans la page (les fenêtres confirm()/alert() du navigateur
+// peuvent empêcher le lecteur YouTube de repartir ensuite).
+function demander(message, ok) {
+  const fond = document.createElement("div");
+  fond.className = "confirmation";
+  fond.innerHTML = `<div class="boite"><p>${esc(message)}</p>
+    <div><button class="ghost" data-r="non">Annuler</button> <button data-r="oui">Confirmer</button></div></div>`;
+  fond.addEventListener("click", e => {
+    e.stopPropagation(); // ne compte pas comme un clic « morceau suivant »
+    const r = e.target.closest("[data-r]");
+    if (!r && e.target !== fond) return;
+    fond.remove();
+    if (r && r.dataset.r === "oui") ok();
+  });
+  document.body.appendChild(fond);
+}
+
+function afficher() {
+  arreter();
+  app.classList.remove("decouverte");
+  if (s.phase === "choix") ecranChoix();
+  else if (s.phase === "tournoi") ecranDuel();
+  else ecranChampion();
+  window.scrollTo(0, 0);
+}
+
+// Phase 1 : un choix par année
+function ecranChoix() {
+  const annee = s.annees[s.idx];
+  const liste = theme.annees[annee];
+  let sel = s.choix[annee];
+  const pct = Math.round(100 * s.idx / Math.max(1, s.annees.length - 1));
+  // Découverte : seulement la 1re fois qu'on arrive sur une année pas encore choisie.
+  // Si on quitte l'écran en cours de découverte, elle reprend du début.
+  if (decouverte.annee !== annee || !decouverte.fini) {
+    decouverte = { annee, vu: 0, fini: sel !== undefined, debut: performance.now() };
+  }
+  const enDecouverte = !decouverte.fini;
+  app.innerHTML = entete() + `
+    <div class="tete">
+      <p class="big">${nomAnnee(annee)}</p>
+      <span class="puce">Année <b>${s.idx + 1}</b> sur ${s.annees.length}</span>
+    </div>
+    <div class="progress" aria-hidden="true"><div style="width:${pct}%"></div></div>
+    <div class="consigne"><p class="sub">${enDecouverte
+      ? `Écoute les morceaux. Touche l'écran pour passer au suivant.`
+      : `Choisis ta musique préférée — le bouton ▶ permet de réécouter.`}</p>
+      ${enDecouverte ? `<button class="ghost petit" id="tout">${ICONES.grille} Tout présenter</button>` : ""}</div>
+    <div class="grid pochettes">${liste.map((m, i) => tuile(m, `data-i="${i}"`, nomAnnee(annee) !== annee, enDecouverte ? "cachee" : "")).join("")}</div>
+    <div class="actions">
+      <button class="ghost" id="prec" ${s.idx === 0 ? "disabled" : ""}>${ICONES.retour} <span class="txt">Année précédente</span><span class="court">Précédente</span></button>
+      <button id="valider" ${sel === undefined ? "disabled" : ""}>${s.idx === s.annees.length - 1 ? "Lancer le tournoi" : "Valider"} <span class="fl">${ICONES.fleche}</span></button>
+    </div>`;
+  brancherEntete();
+  const grille = app.querySelector(".grid");
+  const cartes = app.querySelectorAll(".card[data-i]");
+  const maj = () => {
+    cartes.forEach(c => c.classList.toggle("sel", Number(c.dataset.i) === sel));
+    grille.classList.toggle("a-choix", sel !== undefined);
+  };
+  maj();
+  ambiance(liste[sel !== undefined ? sel : 0]);
+  cartes.forEach(c => c.onclick = () => {
+    if (!decouverte.fini) return;
+    sel = Number(c.dataset.i); s.choix[annee] = sel; sauver(); maj();
+    if (!lecture.carte) ambiance(liste[sel]);
+    document.getElementById("valider").disabled = false;
+  });
+  document.getElementById("prec").onclick = () => { s.idx--; sauver(); afficher(); };
+  document.getElementById("valider").onclick = () => {
+    if (s.idx < s.annees.length - 1) { s.idx++; }
+    else { s.phase = "tournoi"; demarrerTour(s.annees.map(a => morceau(a, s.choix[a]))); }
+    sauver(); afficher();
+  };
+  if (enDecouverte) {
+    app.classList.add("decouverte");
+    document.getElementById("tout").onclick = toutPresenter;
+    montrerSuivant();
+  }
+}
+
+// Phase 2 : tournoi à élimination directe, tirage au hasard à chaque tour.
+// Si le nombre de morceaux n'est pas une puissance de 2 (ex. 44), un tour préliminaire ramène
+// le tableau à la puissance de 2 inférieure (32) : on tire au sort les qualifiés d'office (20),
+// les autres (24) s'affrontent, et les vainqueurs (12) rejoignent les qualifiés → seizièmes de finale.
+function demarrerTour(participants) {
+  const tous = melanger(participants);
+  let p = 1; while (p * 2 <= tous.length) p *= 2;
+  const nbJoueurs = tous.length < 2 ? 0 : tous.length === p ? tous.length : 2 * (tous.length - p);
+  s.tour = tous.slice(0, nbJoueurs);
+  s.exempts = tous.slice(nbJoueurs);
+  delete s.exempt; // ancien format (un seul qualifié d'office)
+  s.suivants = [...s.exempts];
+  s.match = 0;
+  if (s.tour.length === 0) { s.phase = "fini"; s.champion = s.suivants[0]; }
+}
+const qualifiesDOffice = () => s.exempts || (s.exempt ? [s.exempt] : []);
+
+function nomTour(n) {
+  if (n <= 2) return "Finale";
+  if (n <= 4) return "Demi-finales";
+  if (n <= 8) return "Quarts de finale";
+  if (n <= 16) return "Huitièmes de finale";
+  if (n <= 32) return "Seizièmes de finale";
+  if (n <= 64) return "Trente-deuxièmes de finale";
+  if (n <= 128) return "Soixante-quatrièmes de finale";
+  return "Tour " + s.numTour;
+}
+
+function ecranDuel() {
+  const a = s.tour[s.match], b = s.tour[s.match + 1];
+  const total = s.tour.length / 2, num = s.match / 2 + 1;
+  const exempts = qualifiesDOffice();
+  const enLice = s.tour.length + exempts.length;
+  const finale = enLice <= 2;
+  // Tour préliminaire : des qualifiés d'office attendent le tour suivant
+  const prelim = exempts.length > 0;
+  const tourSuivant = nomTour(exempts.length + s.tour.length / 2).toLowerCase();
+  const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+  app.innerHTML = entete() + `
+    <div class="tete">
+      <p class="big moyen">${prelim ? "Tour préliminaire" : nomTour(enLice)}</p>
+      <span class="puce">Duel <b>${num}</b> sur ${total}</span>
+    </div>
+    ${total > 1 ? `<div class="points" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < num - 1 ? "fait" : i === num - 1 ? "ici" : ""}"></i>`).join("")}</div>` : ""}
+    ${prelim ? `<p class="sub" style="margin:14px 0 0">${pluriel(exempts.length, "morceau")} tiré${exempts.length > 1 ? "s" : ""} au sort ${exempts.length > 1 ? "sont qualifiés" : "est qualifié"} d'office pour les ${tourSuivant}. Les ${pluriel(total, "vainqueur")} de ce tour les rejoindront.</p>
+      <details class="exempts"><summary>Voir les qualifiés d'office</summary>
+        <div class="recap">${exempts.map(m => `<div>${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
+          <p><b>${m.sortie || m.annee}</b><em>${esc(sansMarque(m.morceau))}</em>${esc(m.titre)}</p></div>`).join("")}</div></details>` : ""}
+    <div class="duel">${tuile(a, 'data-g="0"', true)}<div class="vs">VS</div>${tuile(b, 'data-g="1"', true)}</div>
+    <div class="actions">
+      <span class="sub">Touche ton morceau préféré, puis valide.</span>
+      <button id="valider" disabled>${finale ? `${ICONES.trophee} Désigner le gagnant` : `Valider <span class="fl">${ICONES.fleche}</span>`}</button>
+    </div>`;
+  brancherEntete();
+  ambiance(a);
+  // 1er temps : on sélectionne (on peut changer d'avis) ; 2e temps : « Valider » enregistre le vote.
+  let choix = null;
+  const cartes = app.querySelectorAll("[data-g]");
+  cartes.forEach(c => c.onclick = () => {
+    choix = c.dataset.g;
+    cartes.forEach(x => x.classList.toggle("sel", x === c));
+    app.querySelector(".duel").classList.add("a-choix");
+    if (!lecture.carte) ambiance(choix === "0" ? a : b);
+    document.getElementById("valider").disabled = false;
+  });
+  document.getElementById("valider").onclick = () => {
+    if (choix === null) return;
+    s.suivants.push(choix === "0" ? a : b);
+    s.match += 2;
+    if (s.match >= s.tour.length) {
+      if (s.suivants.length === 1) { s.phase = "fini"; s.champion = s.suivants[0]; }
+      else { s.numTour++; demarrerTour(s.suivants); }
+    }
+    sauver(); afficher();
+  };
+}
+
+function ecranChampion() {
+  const c = s.champion;
+  const estChampion = m => m.titre === c.titre && m.morceau === c.morceau && String(m.annee) === String(c.annee);
+  app.innerHTML = entete() + `
+    <div class="champion">
+      <span class="couronne">${ICONES.trophee} Il n'en reste qu'un</span>
+      <div class="halo">${tuile(c, "", true)}</div>
+      <h2 class="big moyen" style="margin-top:14px">${esc(sansMarque(c.morceau))}</h2>
+      <p class="sub" style="margin:8px 0 0">${esc(c.titre)} · ${c.sortie || c.annee}</p>
+    </div>
+    <h3 class="recap-titre">Tes choix année par année</h3>
+    <div class="recap">${s.annees.map(a => { const m = morceau(a, s.choix[a]);
+      return `<div class="${estChampion(m) ? "gagnant" : ""}">${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
+        <p><b>${nomAnnee(a)}</b><em>${esc(sansMarque(m.morceau))}</em>${esc(m.titre)}</p></div>`; }).join("")}</div>`;
+  brancherEntete();
+  ambiance(c);
+}
+
+ecranAccueil();
+</script>
+</body>
+</html>
