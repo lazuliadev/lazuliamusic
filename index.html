@@ -292,8 +292,8 @@ function tuile(m, attrs = "", avecAnnee = false, classe = "") {
     <button class="listen" aria-label="${ok ? "Écouter" : "Chercher sur YouTube"}">${ok ? ICONES.lire : ICONES.chercher}</button>
     <div class="infos">
       ${avecAnnee ? `<div class="y">${m.sortie || m.annee}</div>` : ""}
-      <div class="m">${esc(sansMarque(m.morceau))}</div>
-      <div class="t">${esc(m.titre)}</div>
+      <div class="m">${esc(m.titre)}</div>
+      <div class="t">${esc(sansMarque(m.morceau))}</div>
       <div class="a">${esc(m.auteur || "")}</div>
       <div class="etat"></div>
     </div>
@@ -701,7 +701,7 @@ function ecranDuel() {
     ${prelim ? `<p class="sub" style="margin:14px 0 0">${pluriel(exempts.length, "morceau")} tiré${exempts.length > 1 ? "s" : ""} au sort ${exempts.length > 1 ? "sont qualifiés" : "est qualifié"} d'office pour les ${tourSuivant}. Les ${pluriel(total, "vainqueur")} de ce tour les rejoindront.</p>
       <details class="exempts"><summary>Voir les qualifiés d'office</summary>
         <div class="recap">${exempts.map(m => `<div>${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
-          <p><b>${m.sortie || m.annee}</b><em>${esc(sansMarque(m.morceau))}</em>${esc(m.titre)}</p></div>`).join("")}</div></details>` : ""}
+          <p><b>${m.sortie || m.annee}</b><em>${esc(m.titre)}</em>${esc(sansMarque(m.morceau))}</p></div>`).join("")}</div></details>` : ""}
     <div class="duel">${tuile(a, 'data-g="0"', true)}<div class="vs">VS</div>${tuile(b, 'data-g="1"', true)}</div>
     <div class="actions">
       <span class="sub">Touche ton morceau préféré, puis valide.</span>
@@ -738,13 +738,13 @@ function ecranChampion() {
     <div class="champion">
       <span class="couronne">${ICONES.trophee} Il n'en reste qu'un</span>
       <div class="halo">${tuile(c, "", true)}</div>
-      <h2 class="big moyen" style="margin-top:14px">${esc(sansMarque(c.morceau))}</h2>
-      <p class="sub" style="margin:8px 0 0">${esc(c.titre)} · ${c.sortie || c.annee}</p>
+      <h2 class="big moyen" style="margin-top:14px">${esc(c.titre)}</h2>
+      <p class="sub" style="margin:8px 0 0">${esc(sansMarque(c.morceau))} ·${c.sortie || c.annee}</p>
     </div>
     <h3 class="recap-titre">Tes choix année par année</h3>
     <div class="recap">${s.annees.map(a => { const m = morceau(a, s.choix[a]);
       return `<div class="${estChampion(m) ? "gagnant" : ""}">${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
-        <p><b>${nomAnnee(a)}</b><em>${esc(sansMarque(m.morceau))}</em>${esc(m.titre)}</p></div>`; }).join("")}</div>`;
+        <p><b>${nomAnnee(a)}</b><em>${esc(m.titre)}</em>${esc(sansMarque(m.morceau))}</p></div>`; }).join("")}</div>`;
   brancherEntete();
   ambiance(c);
 }
