@@ -274,7 +274,7 @@ window.THEME_JEUX = {
       { titre: "Command & Conquer: Alerte Rouge 3", jaquette: "jaquettes/jeux/command-conquer-alerte-rouge-3.jpg", plateformes: "PC, Xbox 360", morceau: "Soviet March", auteur: "James Hannigan", yt: "https://youtu.be/l_rbFhbcbT8?si=LKMWnfNxZ2PlglBf&t=20" },
       { titre: "World of Goo", jaquette: "jaquettes/jeux/world-of-goo.jpg", plateformes: "PC, Wii", morceau: "Brave Adventurers", auteur: "Kyle Gabler", yt: "https://youtu.be/Dh_qhX6ni6Y?si=6hw94nhIhpGur7LZ" },
       { titre: "Street Fighter IV", jaquette: "jaquettes/jeux/street-fighter-iv.jpg", plateformes: "Arcade, PlayStation 3, Xbox 360, PC", morceau: "Indestructible", auteur: "Exige", yt: "https://youtu.be/c6wf0mXv6NA?si=SQKGxXjaG2FlOvj0" },
-      { titre: "Prince of Persia", jaquette: "jaquettes/jeux/prince-of-persia.jpg", plateformes: "PlayStation 3, Xbox 360, PC", morceau: "Thème principal", auteur: "Inon Zur", yt: "https://youtu.be/g-YR4VV7ovU?si=GU4O_ddjzK2kldaX&t=10" }
+      { titre: "Prince of Persia", jaquette: "jaquettes/jeux/prince-of-persia-2008.jpg", plateformes: "PlayStation 3, Xbox 360, PC", morceau: "Thème principal", auteur: "Inon Zur", yt: "https://youtu.be/g-YR4VV7ovU?si=GU4O_ddjzK2kldaX&t=10" }
     ],
     2009: [
       { titre: "Final Fantasy XIII", jaquette: "jaquettes/jeux/final-fantasy-xiii.jpg", plateformes: "PlayStation 3", morceau: "Fang's Theme", auteur: "Masashi Hamauzu", yt: "https://youtu.be/P01ce_nT1b4?si=T5p_N2Sn6I6CmnqS" },
@@ -321,7 +321,7 @@ window.THEME_JEUX = {
       { titre: "Grand Theft Auto V", jaquette: "jaquettes/jeux/grand-theft-auto-v.jpg", plateformes: "PlayStation 3, Xbox 360", morceau: "Welcome to Los Santos", auteur: "Oh No, The Alchemist", yt: "https://youtu.be/KzKvPrIPVbE?si=H3d0GjoliQ48LyYd&t=5" },
       { titre: "Super Mario 3D World", jaquette: "jaquettes/jeux/super-mario-3d-world.jpg", plateformes: "Wii U", morceau: "Super Bell Hill", auteur: "Mahito Yokota, Toru Minegishi, Yasuaki Iwata, Koji Kondo", yt: "https://youtu.be/F7Gtn4IwzGk?si=FvSgJDboa4mwVV5v" },
       { titre: "Metal Gear Rising: Revengeance", jaquette: "jaquettes/jeux/metal-gear-rising-revengeance.jpg", plateformes: "PlayStation 3, Xbox 360", morceau: "It Has to Be This Way", auteur: "Jamie Christopherson", yt: "https://youtu.be/rOmD2CQGgt4?si=GQjuqA6QMrq4l1ib&t=20" },
-      { titre: "Tomb Raider", jaquette: "jaquettes/jeux/tomb-raider.jpg", plateformes: "PC, Xbox 360, PlayStation 3", morceau: "Thème principal", auteur: "Jason Graves", yt: "https://youtu.be/VIqvSNDIlTs?si=A12C4Zaoz2FkskqB&t=35" },
+      { titre: "Tomb Raider", jaquette: "jaquettes/jeux/tomb-raider-2013.jpg", plateformes: "PC, Xbox 360, PlayStation 3", morceau: "Thème principal", auteur: "Jason Graves", yt: "https://youtu.be/VIqvSNDIlTs?si=A12C4Zaoz2FkskqB&t=35" },
       { titre: "Assassin's Creed IV: Black Flag", jaquette: "jaquettes/jeux/assassin-s-creed-iv-black-flag.jpg", plateformes: "Xbox 360, PlayStation 3, PC", morceau: "Thème principal", auteur: "Brian Tyler", yt: "https://youtu.be/UNREuwdJCw0?si=bhD4_cneDiCA9331&t=7" },
      { titre: "Don't Starve", jaquette: "jaquettes/jeux/don-t-starve.jpg", plateformes: "PC", morceau: "Thème principal", auteur: "Vince de Vera, Jason Garner", yt: "https://youtu.be/cXSpMP3jwcQ?si=aJx8xcw4utT5MP36" },
       // Choix de l'utilisateur : FF XIV est représenté en 2013 par un morceau de l'extension Endwalker (2021).
@@ -349,7 +349,7 @@ window.THEME_JEUX = {
     ],
     2016: [
       { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Valse di Fantastica", auteur: "Yoko Shimomura", yt: "https://youtu.be/FkKVUswNxX8?si=2HbZw3IAQWCgGWwn" },
-      { titre: "Doom", jaquette: "jaquettes/jeux/doom.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "BFG Division", auteur: "Mick Gordon", yt: "https://youtu.be/QHRuTYtSbJQ?si=uTqqhIsHMWgqn-19&t=62" },
+      { titre: "Doom", jaquette: "jaquettes/jeux/doom-2016.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "BFG Division", auteur: "Mick Gordon", yt: "https://youtu.be/QHRuTYtSbJQ?si=uTqqhIsHMWgqn-19&t=62" },
       { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Apocalypsis Noctis", auteur: "Yoko Shimomura", yt: "https://youtu.be/vzgEpQ0cLX4?si=iHUy7JTgLySHkOhD" },
       { titre: "Stardew Valley", jaquette: "jaquettes/jeux/stardew-valley.jpg", plateformes: "PC", morceau: "Spring (It's a Big World Outside)", auteur: "ConcernedApe", yt: "https://youtu.be/FO9WXi9gxQg?si=jaG6JuvS-0h8e0pS&t=12" },
       { titre: "Persona 5", jaquette: "jaquettes/jeux/persona-5.jpg", plateformes: "PlayStation 4, PlayStation 3", morceau: "Life Will Change (instrumental)", auteur: "Shoji Meguro", yt: "https://youtu.be/wPaCgNDwqqs?si=Ly77eF57edv-kYwh&t=28" },
