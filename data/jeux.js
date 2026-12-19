@@ -339,13 +339,13 @@ window.THEME_JEUX = {
     ],
     2015: [
       { titre: "Undertale", jaquette: "jaquettes/jeux/undertale.jpg", plateformes: "PC", morceau: "sans.", auteur: "Toby Fox", yt: "https://youtu.be/9cGrP9w5E7M?si=ZPHG5dsjmEaHmp7o" },
-      { titre: "The Witcher 3: Wild Hunt", jaquette: "jaquettes/jeux/the-witcher-3-wild-hunt.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Geralt of Rivia", auteur: "Marcin Przybyłowicz", yt: "https://youtu.be/H1XRvZGJAMk?si=yX_akf-jaYkLR0RP&t=87" },
-      { titre: "Bloodborne", jaquette: "jaquettes/jeux/bloodborne.jpg", plateformes: "PlayStation 4", morceau: "Hunter's Dream", auteur: "SIE Sound Team", yt: "https://youtu.be/B4zcJwpc_9c?si=_dsOIZYBYafToHCX&t=52" },
-      { titre: "Metal Gear Solid V: The Phantom Pain", jaquette: "jaquettes/jeux/metal-gear-solid-v-the-phantom-pain.jpg", plateformes: "PlayStation 4, Xbox One, PC, PlayStation 3, Xbox 360", morceau: "Sins of the Father", auteur: "Ludvig Forssell (chant : Donna Burke)", yt: "https://youtu.be/y8VfziFZMGY?si=lTBeibkqfncqACMD" },
-      { titre: "Dragon Ball Z: Dokkan Battle", jaquette: "jaquettes/jeux/dragon-ball-z-dokkan-battle.jpg", plateformes: "iPhone, Android", morceau: "Thème de l'écran titre", auteur: "Bandai Namco", yt: "https://youtu.be/9gCAdNQQ8YI?si=CIBijK4ymRcXl_G5" },
-      { titre: "Fallout 4", jaquette: "jaquettes/jeux/fallout-4.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Thème principal", auteur: "Inon Zur", yt: "https://youtu.be/6YmUufemZSM?si=MtzbaGOlaND4J82B&t=35" },
+      { titre: "Metal Gear Solid V: The Phantom Pain", jaquette: "jaquettes/jeux/metal-gear-solid-v-the-phantom-pain.jpg", plateformes: "PlayStation 4, Xbox One, PC, PlayStation 3, Xbox 360", morceau: "Sins of the Father", auteur: "Ludvig Forssell (chant : Donna Burke)", yt: "https://youtu.be/y8VfziFZMGY?si=-4T5mXNrXo7dyIP6&t=65" },
       { titre: "Fire Emblem Fates", jaquette: "jaquettes/jeux/fire-emblem-fates.jpg", plateformes: "Nintendo 3DS", morceau: "Return to Elegance", auteur: "Hiroki Morishita, Rei Kondoh", yt: "https://youtu.be/5Ud0tVRxvhU?si=8xTyZRgylEjqLThI" },
-      { titre: "Xenoblade Chronicles X", jaquette: "jaquettes/jeux/xenoblade-chronicles-x.jpg", plateformes: "Wii U", morceau: "Uncontrollable", auteur: "Hiroyuki Sawano", yt: "https://youtu.be/xOeb7StJlRc?si=s1u1CumJ6rfWe2k_" }
+      { titre: "Dragon Ball Z: Dokkan Battle", jaquette: "jaquettes/jeux/dragon-ball-z-dokkan-battle.jpg", plateformes: "iPhone, Android", morceau: "Thème de l'écran titre", auteur: "Bandai Namco", yt: "https://youtu.be/9gCAdNQQ8YI?si=CIBijK4ymRcXl_G5" },
+      { titre: "The Witcher 3: Wild Hunt", jaquette: "jaquettes/jeux/the-witcher-3-wild-hunt.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "The Trail", auteur: "Marcin Przybyłowicz", yt: "https://youtu.be/i1qjKo6Ts60?si=fdFPmLPHqLdk7Jj9" },
+      { titre: "The Witcher 3: Wild Hunt", jaquette: "jaquettes/jeux/the-witcher-3-wild-hunt.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Welcome Imlerith", auteur: "Marcin Przybyłowicz", yt: "https://youtu.be/mBDoI1Oci20?si=9t6SQNSWu0CEqbe_" },
+      { titre: "The Witcher 3: Wild Hunt", jaquette: "jaquettes/jeux/the-witcher-3-wild-hunt.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Steel for Humans", auteur: "Marcin Przybyłowicz", yt: "https://youtu.be/9Zwn8BiDGbA?si=4RuHanVGwdILYS_P&t=27" },
+      { titre: "The Witcher 3: Wild Hunt", jaquette: "jaquettes/jeux/the-witcher-3-wild-hunt.jpg", plateformes: "PC, PlayStation 4, Xbox One", morceau: "Silver for Monsters", auteur: "Marcin Przybyłowicz", yt: "https://youtu.be/jRG0gyVFP60?si=aosx33sXbDPTBGcc&t=52" }
     ],
     2016: [
       { titre: "Final Fantasy XV", jaquette: "jaquettes/jeux/final-fantasy-xv.jpg", plateformes: "PlayStation 4, Xbox One", morceau: "Valse di Fantastica", auteur: "Yoko Shimomura", yt: "https://youtu.be/FkKVUswNxX8?si=2HbZw3IAQWCgGWwn" },

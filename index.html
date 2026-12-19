@@ -400,12 +400,14 @@ function demarrerChrono(duree) {
   if (d) { barre.style.transition = `width ${d}s linear`; barre.style.width = "100%"; }
   if (entier) { lecture.chrono = -1; return; } // pas de minuterie : on attend la fin de la vidéo (ou Stop)
   lecture.chrono = setTimeout(terminer, (court ? d + 3 : d) * 1000); // +3 s : secours si la fin n'est pas signalée
-  // Coupure à la fin de l'extrait : fondu de fermeture sur les dernières DUREE_FONDU secondes.
-  if (!duree && !court) lecture.fermeture = setTimeout(baisserVolume, Math.max(0, d - DUREE_FONDU) * 1000);
+  // Coupure à la fin de l'extrait : fondu de fermeture sur les dernières DUREE_FERMETURE secondes.
+  if (!duree && !court) lecture.fermeture = setTimeout(baisserVolume, Math.max(0, d - DUREE_FERMETURE) * 1000);
 }
 function terminer() { const f = lecture.fin; arreter(); if (f) f(); }
 // Fondu d'ouverture : le volume passe de 0 à 100 en DUREE_FONDU secondes.
 const DUREE_FONDU = 0.5;
+// Fondu de fermeture (fin d'extrait, passage au morceau suivant) : plus long.
+const DUREE_FERMETURE = 1;
 function monterVolume() {
   clearInterval(lecture.volume);
   const t0 = performance.now();
@@ -415,12 +417,12 @@ function monterVolume() {
     if (k >= 1) clearInterval(lecture.volume);
   }, 25);
 }
-// Fondu de fermeture : le volume passe de son niveau actuel à 0 en DUREE_FONDU secondes.
+// Fondu de fermeture : le volume passe de son niveau actuel à 0 en DUREE_FERMETURE secondes.
 function baisserVolume() {
   clearInterval(lecture.volume);
   const v0 = lecteur.getVolume(), t0 = performance.now();
   lecture.volume = setInterval(() => {
-    const k = Math.min(1, (performance.now() - t0) / (DUREE_FONDU * 1000));
+    const k = Math.min(1, (performance.now() - t0) / (DUREE_FERMETURE * 1000));
     lecteur.setVolume(Math.round(v0 * (1 - k)));
     if (k >= 1) clearInterval(lecture.volume);
   }, 25);
@@ -493,7 +495,7 @@ document.addEventListener("click", e => {
   if (!app.classList.contains("decouverte") || e.target.closest("button")) return;
   if (e.timeStamp <= decouverte.debut) return; // le clic qui a ouvert l'écran ne compte pas
   if (decouverte.passage) return; // fondu déjà en cours
-  // Morceau en train de jouer : fondu de fermeture de DUREE_FONDU s avant de passer au suivant.
+  // Morceau en train de jouer : fondu de fermeture de DUREE_FERMETURE s avant de passer au suivant.
   const enLecture = lecture.carte && lecteur && lecteur.getPlayerState && lecteur.getPlayerState() === YT.PlayerState.PLAYING;
   if (!enLecture) { montrerSuivant(); return; }
   const d = decouverte;
@@ -504,7 +506,7 @@ document.addEventListener("click", e => {
   setTimeout(() => {
     d.passage = false;
     if (decouverte === d && app.classList.contains("decouverte")) montrerSuivant();
-  }, DUREE_FONDU * 1000);
+  }, DUREE_FERMETURE * 1000);
 });
 
 // ---------- Écrans ----------
