@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Une seule musique</title>
+<title>Lazulia Music</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -657,7 +657,7 @@ function ecranAccueil() {
   theme = null;
   app.innerHTML = `<section class="hero">
       <div class="logo"><i></i><i></i><i></i></div>
-      <h1>Une seule <span>musique</span></h1>
+      <h1>Lazulia <span>Music</span></h1>
       <p>Une année après l'autre, choisis ton morceau préféré. Ensuite, place au tournoi : il n'en restera qu'un.</p>
     </section>
     ${location.protocol === "file:" ? `<p class="alerte">Le site est ouvert directement depuis le fichier : YouTube refuse alors de lire les musiques. Lance plutôt <b>lancer.bat</b>.</p>` : ""}
@@ -689,7 +689,7 @@ function ecranAccueil() {
 
 function entete() {
   return `<header class="entete">
-    <div class="marque"><span class="logo"><i></i><i></i><i></i></span>Une seule musique <small>${esc(theme.nom)}</small></div>
+    <div class="marque"><span class="logo"><i></i><i></i><i></i></span>Lazulia Music <small>${esc(theme.nom)}</small></div>
     <div class="nav"><button class="ghost" id="accueil" aria-label="Accueil">${ICONES.maison}<span class="txt"> Accueil</span></button>
     <button class="ghost" id="reset" aria-label="Recommencer">${ICONES.refaire}<span class="txt"> Recommencer</span></button></div></header>`;
 }
