@@ -42,7 +42,7 @@
   .entete { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
   .marque { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; letter-spacing:-.3px; }
   .marque small { font-family:Inter, sans-serif; font-weight:500; font-size:.8rem; color:var(--mute); border:1px solid var(--line); border-radius:999px; padding:3px 10px; letter-spacing:0; }
-  .logo { width:34px; height:34px; border-radius:10px; background:var(--acc); display:flex; align-items:flex-end; justify-content:center; gap:3px; padding:8px 7px; }
+  .logo { width:34px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; height:34px; border-radius:10px; background:var(--acc); display:flex; align-items:flex-end; justify-content:center; gap:3px; padding:8px 7px; }
   .logo i { width:4px; background:#16130a; border-radius:2px; }
   .logo i:nth-child(1) { height:45%; } .logo i:nth-child(2) { height:100%; } .logo i:nth-child(3) { height:70%; }
   .nav { display:flex; gap:8px; }
@@ -180,6 +180,74 @@
   .recap p em { display:block; font-style:normal; color:var(--txt); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .recap div.gagnant { border-color:var(--acc); background:#ffcf4a14; }
 
+  /* Vues de fin : onglets, tableau du tournoi, classement */
+  .vues { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:30px 0 20px; }
+  .arbre-defile { overflow-x:auto; width:100vw; margin-left:calc(50% - 50vw); padding:6px 20px 40px; }
+  .arbre { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; width:max-content; margin:0 auto; --tr:14px; --trait:2px solid #ffffff33; }
+  .arbre .n { display:flex; align-items:center; }
+  .arbre .droite .n { flex-direction:row-reverse; }
+  .arbre .kids { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .arbre .droite .kids { align-items:flex-start; }
+  .arbre .gauche { justify-self:end; } .arbre .droite { justify-self:start; }
+  .arbre .k { position:relative; padding-right:var(--tr); }
+  .arbre .k::after { content:""; position:absolute; right:0; top:50%; width:var(--tr); border-top:var(--trait); }
+  .arbre .k::before { content:""; position:absolute; right:0; border-right:var(--trait); }
+  .arbre .k:first-child::before { top:50%; bottom:-6px; }
+  .arbre .k:last-child::before { top:-6px; bottom:50%; }
+  .arbre .moi { position:relative; margin-left:var(--tr); }
+  .arbre .moi::before, .arbre .centre::before, .arbre .centre::after { content:""; position:absolute; top:50%; width:var(--tr); border-top:var(--trait); }
+  .arbre .moi::before { left:calc(-1 * var(--tr)); }
+  .arbre .droite .k { padding:0 0 0 var(--tr); }
+  .arbre .droite .k::after, .arbre .droite .k::before { right:auto; left:0; }
+  .arbre .droite .k::before { border-right:0; border-left:var(--trait); }
+  .arbre .droite .moi { margin:0 var(--tr) 0 0; }
+  .arbre .droite .moi::before { left:auto; right:calc(-1 * var(--tr)); }
+  .arbre .bt { display:flex; align-items:center; gap:8px; width:150px; padding:5px; background:#1b1b23; border:1px solid var(--line); border-radius:10px; }
+  .arbre .bt.or { border-color:var(--acc); background:#2a2412; }
+  .arbre .bt img, .arbre .bt .vide { width:30px; height:40px; object-fit:cover; border-radius:5px; flex:none; background:#ffffff14; }
+  .arbre .bt p { margin:0; min-width:0; font-size:.68rem; line-height:1.25; color:var(--mute); }
+  .arbre .bt p b { display:block; color:var(--txt); font-size:.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .arbre .bt p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .arbre .poule { padding:6px; border:1px dashed #ffffff2e; border-radius:12px; background:#ffffff06; }
+  .arbre .lab { display:block; font-size:.66rem; font-weight:700; color:var(--acc); letter-spacing:.5px; margin:0 0 4px 2px; }
+  .arbre .mini { display:flex; gap:3px; margin-top:5px; flex-wrap:wrap; max-width:150px; }
+  .arbre .mini img, .arbre .mini .vide { display:block; width:15px; height:20px; object-fit:cover; border-radius:3px; opacity:.55; background:#ffffff14; }
+  .arbre .centre { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; width:170px; margin:0 var(--tr); padding:12px; border:1px solid var(--acc); border-radius:16px; background:#2a2412; box-shadow:0 0 40px #ffcf4a26; }
+  .arbre .centre::before { left:calc(-1 * var(--tr) - 1px); }
+  .arbre .centre::after { right:calc(-1 * var(--tr) - 1px); }
+  .arbre .centre .lab { display:flex; align-items:center; gap:5px; font-size:.72rem; text-transform:uppercase; }
+  .arbre .centre .lab .ic { width:14px; height:14px; }
+  .arbre .centre .grand { width:110px; height:147px; object-fit:cover; border-radius:10px; margin:6px 0 8px; }
+  .arbre .centre p { margin:0; font-size:.75rem; color:var(--mute); }
+  .arbre .centre p b { display:block; color:var(--txt); font-size:.9rem; }
+  .classement { list-style:none; padding:0 0 40px; margin:0 auto; max-width:720px; display:flex; flex-direction:column; gap:8px; }
+  .classement li { display:flex; align-items:center; gap:12px; background:#ffffff0a; border:1px solid var(--line); border-radius:12px; padding:8px 14px 8px 8px; }
+  .classement li.gagnant { border-color:var(--acc); background:#ffcf4a14; }
+  .classement .rang { width:46px; flex:none; text-align:center; font-family:var(--titre); font-weight:800; font-size:1.35rem; color:var(--acc); }
+  .classement .rang sup { font-size:.6em; }
+  .classement img, .classement .vide { width:40px; height:54px; object-fit:cover; border-radius:6px; flex:none; background:#ffffff14; }
+  .classement p { margin:0; flex:1; min-width:0; font-size:.8rem; color:var(--mute); }
+  .classement p b { display:block; color:var(--acc); font-size:.72rem; }
+  .classement p em { display:block; font-style:normal; color:var(--txt); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .classement .tour { flex:none; font-size:.75rem; color:var(--mute); text-align:right; }
+  @media (max-width:640px) { .classement .tour { max-width:90px; } .classement .rang { width:34px; font-size:1.1rem; } }
+
+  /* Catalogue caché (Konami code) : toutes les musiques d'un thème, groupées par année */
+  #btn-catalogue { position:fixed; right:18px; bottom:96px; z-index:8; box-shadow:0 10px 30px #0009; animation:apparait .4s cubic-bezier(.2,.8,.2,1); }
+  #btn-catalogue[hidden], #catalogue[hidden] { display:none; }
+  #catalogue { position:fixed; inset:0; z-index:9; overflow-y:auto; background:#0c0c10f2; backdrop-filter:blur(14px); }
+  #catalogue .cat-tete { position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 20px; background:#0c0c10e6; backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  #catalogue .cat-tete h2 { margin:0 auto 0 0; font-family:var(--titre); font-size:1.3rem; }
+  #catalogue .cat-tete h2 small { font-family:Inter, sans-serif; font-weight:500; font-size:.8rem; color:var(--mute); margin-left:8px; }
+  #catalogue .cat-corps { max-width:1080px; margin:0 auto; padding:10px 20px 60px; }
+  #catalogue h3 { display:flex; align-items:baseline; gap:10px; margin:30px 0 14px; font-family:var(--titre); font-size:1.5rem; }
+  #catalogue h3 small { font-family:Inter, sans-serif; font-size:.8rem; font-weight:500; color:var(--mute); }
+  .cat-grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:16px; }
+  .cat-grille .plat { margin:6px 2px 0; font-size:.72rem; color:var(--mute); line-height:1.35; }
+  .cat-grille .plat a { color:var(--acc); text-decoration:none; }
+  .cat-grille .plat a:hover { text-decoration:underline; }
+  @media (max-width:640px) { .cat-grille { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; } #catalogue .cat-tete .txt { display:none; } #btn-catalogue { bottom:86px; right:12px; } }
+
   /* Confirmation */
   .confirmation { position:fixed; inset:0; background:#000000a6; backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:10; animation:fondu .2s ease; }
   .confirmation .boite { background:#1b1b23; border:1px solid var(--line); border-radius:20px; padding:26px 28px; max-width:360px; margin:16px; text-align:center; box-shadow:var(--ombre); animation:apparait .3s cubic-bezier(.2,.8,.2,1); }
@@ -189,7 +257,15 @@
 
   #yt-cache { position:fixed; left:-10000px; top:0; width:200px; height:200px; }
 
-  @media (hover:none) { .tuile:hover, .theme:hover { transform:none; } .tuile:hover .cover { transform:none; } }
+  /* Dernière ligne incomplète (6 morceaux = 4 + 2) : centrée. 8 demi-colonnes, chaque tuile en occupe 2 */
+  @media (min-width:641px) {
+    .grid.pochettes { grid-template-columns:repeat(8, minmax(0, 1fr)); }
+    .grid.pochettes > .card { grid-column-end:span 2; }
+    .grid.pochettes > .card:nth-child(4n+1):nth-last-child(3) { grid-column-start:2; }
+    .grid.pochettes > .card:nth-child(4n+1):nth-last-child(2) { grid-column-start:3; }
+    .grid.pochettes > .card:nth-child(4n+1):last-child { grid-column-start:4; }
+  }
+  @media (hover:none) { .tuile:hover,.theme:hover { transform:none; } .tuile:hover .cover { transform:none; } }
   @media (max-width:640px) {
     main { padding:14px 14px 0; }
     .entete { margin-bottom:18px; }
@@ -224,6 +300,8 @@
 <div id="ambiance" aria-hidden="true"><div></div><div></div></div>
 <main id="app"></main>
 <div id="yt-cache"></div><!-- lecteur YouTube invisible -->
+<button id="btn-catalogue" hidden>Toutes les musiques</button>
+<div id="catalogue" hidden role="dialog" aria-modal="true" aria-label="Toutes les musiques"></div>
 
 <script src="data/jeux.js"></script>
 <script src="data/animes.js"></script>
@@ -466,7 +544,7 @@ function arreter() {
 
 // Bouton « Écouter » / « Stop ». Phase de capture : le clic n'atteint pas la tuile
 // (sinon « Écouter » sélectionnerait le morceau, ou voterait dans un duel).
-app.addEventListener("click", e => {
+function clicEcoute(e, depuisDebut) {
   const b = e.target.closest(".listen");
   if (!b) return;
   e.stopPropagation();
@@ -476,9 +554,10 @@ app.addEventListener("click", e => {
     window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(m.titre + " " + sansMarque(m.morceau)), "_blank", "noopener");
     return;
   }
-  // Pendant le choix de l'année, la réécoute part du début de la vidéo (l'extrait de découverte a déjà fait entendre le passage marquant).
-  jouer(m, c, DUREE_REECOUTE, null, s && s.phase === "choix");
-}, true);
+  jouer(m, c, DUREE_REECOUTE, null, depuisDebut);
+}
+// Pendant le choix de l'année, la réécoute part du début de la vidéo (l'extrait de découverte a déjà fait entendre le passage marquant).
+app.addEventListener("click", e => clicEcoute(e, s && s.phase === "choix"), true);
 
 // ---------- Découverte des tuiles une par une ----------
 let decouverte = {};
@@ -690,7 +769,7 @@ function ecranChoix() {
   document.getElementById("prec").onclick = () => { s.idx--; sauver(); afficher(); };
   document.getElementById("valider").onclick = () => {
     if (s.idx < s.annees.length - 1) { s.idx++; }
-    else { s.phase = "tournoi"; demarrerTour(s.annees.map(a => morceau(a, s.choix[a]))); }
+    else { s.phase = "tournoi"; s.historique = []; demarrerTour(s.annees.map(a => morceau(a, s.choix[a]))); }
     sauver(); afficher();
   };
   if (enDecouverte) {
@@ -711,6 +790,8 @@ function demarrerTour(participants) {
   s.tour = tous.slice(0, nbJoueurs);
   s.exempts = tous.slice(nbJoueurs);
   delete s.exempt; // ancien format (un seul qualifié d'office)
+  // Historique des tours, pour l'arbre et le classement de fin : duels [a, b, gagnant] et qualifiés d'office, par année
+  if (s.historique) s.historique.push({ m: [], e: s.exempts.map(m => m.annee) });
   s.suivants = [...s.exempts];
   s.match = 0;
   if (s.tour.length === 0) { s.phase = "fini"; s.champion = s.suivants[0]; }
@@ -767,6 +848,7 @@ function ecranDuel() {
   });
   document.getElementById("valider").onclick = () => {
     if (choix === null) return;
+    if (s.historique && s.historique.length) s.historique[s.historique.length - 1].m.push([a.annee, b.annee, (choix === "0" ? a : b).annee]);
     s.suivants.push(choix === "0" ? a : b);
     s.match += 2;
     if (s.match >= s.tour.length) {
@@ -779,6 +861,7 @@ function ecranDuel() {
 
 function ecranChampion() {
   const c = s.champion;
+  if ((!s.historique || !s.historique.length) && vueFin !== "choix") vueFin = "choix";
   const estChampion = m => m.titre === c.titre && m.morceau === c.morceau && String(m.annee) === String(c.annee);
   app.innerHTML = entete() + `
     <div class="champion">
@@ -787,13 +870,151 @@ function ecranChampion() {
       <h2 class="big moyen" style="margin-top:14px">${esc(c.titre)}</h2>
       <p class="sub" style="margin:8px 0 0">${esc(sansMarque(c.morceau))} ·${c.sortie || c.annee}</p>
     </div>
-    <h3 class="recap-titre">Tes choix année par année</h3>
-    <div class="recap">${s.annees.map(a => { const m = morceau(a, s.choix[a]);
-      return `<div class="${estChampion(m) ? "gagnant" : ""}">${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
-        <p><b>${nomAnnee(a)}</b><em>${esc(m.titre)}</em>${esc(sansMarque(m.morceau))}</p></div>`; }).join("")}</div>`;
+    <div class="vues" role="tablist">${VUES_FIN.map(([id, nom]) => `<button class="${id === vueFin ? "" : "ghost"} petit" data-vue="${id}" role="tab" aria-selected="${id === vueFin}">${nom}</button>`).join("")}</div>
+    <div id="vue-fin"></div>`;
+  const zone = document.getElementById("vue-fin");
+  const montrer = () => {
+    app.querySelectorAll("[data-vue]").forEach(b => { const ici = b.dataset.vue === vueFin; b.classList.toggle("ghost", !ici); b.setAttribute("aria-selected", ici); });
+    if (vueFin === "choix") {
+      zone.innerHTML = `<div class="recap">${s.annees.map(a => { const m = morceau(a, s.choix[a]);
+        return `<div class="${estChampion(m) ? "gagnant" : ""}">${m.jaquette ? `<img src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide"></span>`}
+          <p><b>${nomAnnee(a)}</b><em>${esc(m.titre)}</em>${esc(sansMarque(m.morceau))}</p></div>`; }).join("")}</div>`;
+    } else if (!s.historique || !s.historique.length) {
+      zone.innerHTML = `<p class="sub" style="text-align:center">Le tableau et le classement ne sont disponibles que pour les parties terminées avec cette version du site.</p>`;
+    } else zone.innerHTML = vueFin === "tournoi" ? vueTableau() : vueClassement();
+    const defile = zone.querySelector(".arbre-defile");
+    if (defile) defile.scrollLeft = (defile.scrollWidth - defile.clientWidth) / 2;
+  };
+  app.querySelectorAll("[data-vue]").forEach(b => b.onclick = () => { vueFin = b.dataset.vue; montrer(); });
+  montrer();
   brancherEntete();
   ambiance(c);
 }
+
+// ---------- Vues de fin de partie ----------
+const VUES_FIN = [["tournoi", "Tournoi"], ["classement", "Classement"], ["choix", "Mes choix"]];
+let vueFin = "tournoi";
+const choisi = a => morceau(a, s.choix[a]);
+const memeAnnee = (x, y) => String(x) === String(y);
+const vignette = (m, cls = "") => m.jaquette ? `<img class="${cls}" src="${esc(m.jaquette)}" alt="" loading="lazy">` : `<span class="vide ${cls}"></span>`;
+// Nom d'un tour de l'historique : préliminaire s'il y avait des qualifiés d'office, sinon d'après le nombre de morceaux en lice
+const nomTourHisto = t => t.e.length ? "Tour préliminaire" : nomTour(2 * t.m.length);
+
+// Vue « Tournoi » : chaque groupe d'années est une poule dont le morceau choisi sort qualifié.
+// Le tirage étant refait à chaque tour, l'arbre est reconstruit en partant de la finale :
+// un morceau en lice au tour r vient soit d'un duel gagné au tour r-1, soit d'une qualification d'office.
+function vueTableau() {
+  const H = s.historique, champ = s.champion.annee;
+  const duel = (r, d) => ({ gagnant: d[2], enfants: [enLice(d[0], r), enLice(d[1], r)] });
+  const enLice = (a, r) => {
+    if (r === 0) return { poule: a };
+    const d = H[r - 1].m.find(x => memeAnnee(x[2], a));
+    return d ? duel(r - 1, d) : enLice(a, r - 1);
+  };
+  const finale = H[H.length - 1].m[0];
+  if (!finale) return "";
+  const racine = duel(H.length - 1, finale);
+  const boite = (a, cls = "") => { const m = choisi(a);
+    return `<div class="bt ${memeAnnee(a, champ) ? "or" : ""} ${cls}" title="${esc(m.titre + " — " + sansMarque(m.morceau))}">${vignette(m)}
+      <p><b>${esc(m.titre)}</b>${esc(sansMarque(m.morceau))}</p></div>`; };
+  const poule = a => {
+    const autres = theme.annees[a].filter((_, i) => i !== s.choix[a]);
+    return `<div class="poule"><span class="lab">${nomAnnee(a)}</span>${boite(a)}
+      <div class="mini">${autres.map(m => `<span title="${esc(m.titre + " — " + sansMarque(m.morceau))}">${vignette(m)}</span>`).join("")}</div></div>`;
+  };
+  const noeud = n => n.poule !== undefined ? poule(n.poule)
+    : `<div class="n"><div class="kids"><div class="k">${noeud(n.enfants[0])}</div><div class="k">${noeud(n.enfants[1])}</div></div><div class="moi">${boite(n.gagnant)}</div></div>`;
+  const m = choisi(champ);
+  return `<div class="arbre-defile"><div class="arbre">
+    <div class="cote gauche">${noeud(racine.enfants[0])}</div>
+    <div class="centre"><span class="lab">${ICONES.trophee} Champion</span>${vignette(m, "grand")}<p><b>${esc(m.titre)}</b>${esc(sansMarque(m.morceau))}</p></div>
+    <div class="cote droite">${noeud(racine.enfants[1])}</div>
+  </div></div>`;
+}
+
+// Vue « Classement » : rang = nombre de morceaux encore en lice après le tour perdu, + 1
+// (les deux perdants des demi-finales sont 3es ex æquo). À rang égal, ordre des années.
+function vueClassement() {
+  const H = s.historique;
+  const lignes = s.annees.map((a, ordre) => {
+    let rang = 1, tour = "Champion";
+    H.forEach(t => {
+      const d = t.m.find(x => (memeAnnee(x[0], a) || memeAnnee(x[1], a)) && !memeAnnee(x[2], a));
+      if (d) { rang = t.m.length + t.e.length + 1; tour = rang === 2 ? "Finaliste" : t.e.length ? "Éliminé au tour préliminaire" : "Éliminé en " + nomTourHisto(t).toLowerCase(); }
+    });
+    return { a, ordre, rang, tour };
+  }).sort((x, y) => x.rang - y.rang || x.ordre - y.ordre);
+  return `<ol class="classement">${lignes.map((l, i) => { const m = choisi(l.a);
+    const exAequo = lignes.some((o, j) => j !== i && o.rang === l.rang);
+    return `<li class="${l.rang === 1 ? "gagnant" : ""}"><span class="rang">${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></span>${vignette(m)}
+      <p><b>${nomAnnee(l.a)}</b><em>${esc(m.titre)}</em>${esc(sansMarque(m.morceau))}</p><span class="tour">${l.tour}${exAequo ? " · ex æquo" : ""}</span></li>`; }).join("")}</ol>`;
+}
+
+// ---------- Catalogue caché ----------
+// Le Konami code (↑ ↑ ↓ ↓ ← → ← → B A), tapé depuis n'importe quel écran, fait apparaître un bouton
+// qui ouvre la liste de toutes les musiques d'un thème, groupées par année ou groupe d'années.
+// Le bouton reste affiché jusqu'à la fermeture de l'onglet. Sur écran tactile, 7 touches rapides sur le logo font de même.
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+const btnCatalogue = document.getElementById("btn-catalogue"), catalogue = document.getElementById("catalogue");
+let konami = 0, themeCatalogue = null;
+btnCatalogue.innerHTML = `${ICONES.grille} Toutes les musiques`;
+if (sessionStorage.getItem("une-seule-musique-catalogue")) btnCatalogue.hidden = false;
+document.addEventListener("keydown", e => {
+  if (!catalogue.hidden && e.key === "Escape") { fermerCatalogue(); return; }
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  konami = k === KONAMI[konami] ? konami + 1 : k === KONAMI[0] ? 1 : 0;
+  if (konami === KONAMI.length) {
+    konami = 0;
+    afficherBoutonCatalogue();
+  }
+});
+// Sur écran tactile : 7 touches rapides sur le logo (moins de 0,6 s entre deux touches).
+// Phase de capture et arrêt du clic : pendant la découverte, toucher l'écran fait passer au morceau suivant.
+let touchesLogo = 0, derniereTouche = 0;
+document.addEventListener("click", e => {
+  if (!e.target.closest(".logo")) return;
+  e.stopPropagation();
+  const t = performance.now();
+  touchesLogo = t - derniereTouche < 600 ? touchesLogo + 1 : 1;
+  derniereTouche = t;
+  if (touchesLogo >= 7) { touchesLogo = 0; afficherBoutonCatalogue(); }
+}, true);
+function afficherBoutonCatalogue() {
+  btnCatalogue.hidden = false;
+  sessionStorage.setItem("une-seule-musique-catalogue", "1");
+}
+btnCatalogue.onclick =() => ouvrirCatalogue((theme && theme.id) || themeCatalogue || "jeux");
+function ouvrirCatalogue(id) {
+  arreter();
+  themeCatalogue = id;
+  const th = THEMES[id], autre = id === "jeux" ? "animes" : "jeux";
+  const groupes = Object.keys(th.annees).sort((a, b) => a - b);
+  const total = groupes.reduce((n, a) => n + th.annees[a].length, 0);
+  catalogue.innerHTML = `<div class="cat-tete">
+      <h2>${esc(th.nom)}<small>${total} morceaux · ${groupes.length} ${groupes.length > 1 ? "années ou groupes" : "année"}</small></h2>
+      <button class="ghost petit" id="cat-bascule">${ICONES.refaire} <span class="txt">Voir les </span>${esc(THEMES[autre].nom.replace(/^Musiques d(e |')/i, ""))}</button>
+      <button class="petit" id="cat-fermer">Fermer</button>
+    </div>
+    <div class="cat-corps">${groupes.map(a => `
+      <h3>${esc((th.libelles && th.libelles[a]) || a)}<small>${th.annees[a].length} morceau${th.annees[a].length > 1 ? "x" : ""}</small></h3>
+      <div class="cat-grille">${th.annees[a].map(m => `<div>${tuile({ ...m, annee: a }, "", true)}
+        <p class="plat">${m.plateformes ? esc(m.plateformes) + "<br>" : ""}${m.yt ? `<a href="${esc(m.yt)}" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a>` : ""}</p></div>`).join("")}</div>`).join("")}
+    </div>`;
+  catalogue.hidden = false;
+  catalogue.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.getElementById("cat-fermer").onclick = fermerCatalogue;
+  document.getElementById("cat-bascule").onclick = () => ouvrirCatalogue(autre);
+}
+function fermerCatalogue() {
+  arreter();
+  catalogue.hidden = true;
+  catalogue.innerHTML = "";
+  document.body.style.overflow = "";
+  // L'écran de jeu reprend là où il en était (une découverte interrompue repart de la tuile en cours)
+  if (theme && s) afficher();
+}
+catalogue.addEventListener("click", e => clicEcoute(e, false), true);
 
 ecranAccueil();
 </script>
