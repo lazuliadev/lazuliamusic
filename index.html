@@ -24,6 +24,20 @@
   #ambiance { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
   #ambiance div { position:absolute; inset:-15%; background-size:cover; background-position:center; filter:blur(70px) saturate(1.4); opacity:0; transition:opacity 1.2s ease; }
   #ambiance div.vu { opacity:.38; }
+  /* Fond de page : lapis-lazuli à l'accueil, mosaïque de couvertures pour chaque thème (mangas, jeux célèbres) */
+  #fond { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  #fond.lapis { background:radial-gradient(ellipse at 30% 25%, #1d3a8f 0%, #10235e 45%, #070f2e 100%); }
+  #fond svg { position:absolute; inset:0; width:100%; height:100%; }
+  #fond .paillette { animation:scintille 4s ease-in-out infinite; }
+  @keyframes scintille { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+  #fond.lapis::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%, #04081a00 35%, #04081acc 100%); }
+  #fond .mos { position:absolute; inset:-12% -8%; display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:12px; transform:rotate(-6deg); opacity:.5; }
+  #fond .mos img { display:block; width:100%; aspect-ratio:2 / 3; object-fit:cover; border-radius:8px; }
+  #fond.mangas::after, #fond.jeux::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 35%, #0c0c10a6 0%, #0c0c10c4 65%, #0c0c10e6 100%); }
+  /* Avec un fond, le voile d'ambiance ne doit pas le masquer : le fond a déjà son propre assombrissement */
+  body.avec-fond #ambiance::after { display:none; }
+  body.avec-fond #ambiance div.vu { opacity:.2; }
+  @media (max-width:640px) { #fond .mos { grid-template-columns:repeat(auto-fill, minmax(80px, 1fr)); gap:8px; } }
   #ambiance::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%, #0c0c1000 0%, #0c0c10b3 55%, var(--bg) 100%); }
 
   /* Boutons */
@@ -297,6 +311,7 @@
 </style>
 </head>
 <body>
+<div id="fond" aria-hidden="true"></div>
 <div id="ambiance" aria-hidden="true"><div></div><div></div></div>
 <main id="app"></main>
 <div id="yt-cache"></div><!-- lecteur YouTube invisible -->
@@ -361,6 +376,37 @@ const ICONES = {
   trophee: svg('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>')
 };
 const EQ = `<span class="eq"><i></i><i></i><i></i></span>`;
+
+// Fond de page fixe, sous le fond d'ambiance : "lapis" (accueil), "mangas" (thème animés), "jeux" (thème jeux vidéo) ou rien.
+// Couvertures de la mosaïque de fond de chaque thème (dossier fonds/<nom>/)
+const MOSAIQUES = {
+  mangas: "20-seiki-shounen akira berserk bishoujo-senshi-sailor-moon bleach blue-lock boku-no-hero-academia captain-tsubasa cat-s-eye chainsaw-man city-hunter death-note doraemon dr-slump dragon-ball gunnm hagane-no-renkinjutsushi haikyuu hokuto-no-ken hunter-hunter jojo-no-kimyou-na-bouken-jojolion jujutsu-kaisen kaze-no-tani-no-nausicaa kimetsu-no-yaiba kingdom koukaku-kidoutai monster naruto one-piece one-punch-man ranma-1-2 saint-seiya shingeki-no-kyojin slam-dunk tetsuwan-atom tokyo-ghoul vagabond vinland-saga yuu-yuu-hakusho".split(" "),
+  jeux: "among-us asteroids baldurs-gate-3 bloodborne call-of-duty-4-modern-warfare counter-strike dark-souls diablo-ii galaga ghost-of-tsushima god-of-war gran-turismo half-life-2 halo-combat-evolved kirbys-dream-land limbo metroid-prime mortal-kombat need-for-speed-most-wanted okami pikmin pong resident-evil-4 resident-evil rocket-league silent-hill sonic-adventure space-invaders splatoon spyro-the-dragon star-wars-battlefront-ii tekken uncharted-2-among-thieves".split(" ")
+};
+const fond = document.getElementById("fond");
+let fondActuel;
+function fondDePage(type) {
+  if (type === fondActuel) return;
+  fondActuel = type;
+  fond.className = type || "";
+  document.body.classList.toggle("avec-fond", !!type);
+  if (type === "lapis") {
+    // Paillettes dorées (une sur trois scintille) et veines claires, tirées au hasard à chaque affichage
+    const hasard = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+    const paillettes = Array.from({ length: 160 }, (_, i) => `<circle cx="${hasard(0, 1600)}" cy="${hasard(0, 900)}" r="${hasard(.5, 2.2)}" fill="#ffcf4a" opacity=".55"
+      ${i % 3 ? "" : `class="paillette" style="animation-duration:${hasard(2, 5)}s;animation-delay:-${hasard(0, 5)}s"`}/>`).join("");
+    fond.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M-20 160 C300 100 480 300 800 220 S1300 60 1640 180" stroke="#9fb6ff" stroke-opacity=".16" stroke-width="3" fill="none"/>
+      <path d="M-20 680 C340 620 620 760 960 640 S1420 520 1640 600" stroke="#c8d4ff" stroke-opacity=".1" stroke-width="5" fill="none"/>
+      <path d="M200 900 C300 640 480 560 620 0" stroke="#9fb6ff" stroke-opacity=".07" stroke-width="9" fill="none"/>
+      <path d="M1300 900 C1250 700 1380 500 1500 0" stroke="#9fb6ff" stroke-opacity=".06" stroke-width="6" fill="none"/>
+      ${paillettes}</svg>`;
+  } else if (MOSAIQUES[type]) {
+    // Assez de couvertures pour couvrir un grand écran, dans un ordre différent à chaque fois
+    const noms = MOSAIQUES[type], liste = [...melanger(noms), ...melanger(noms), ...melanger(noms)];
+    fond.innerHTML = `<div class="mos">${liste.map(n => `<img src="fonds/${type}/${n}.jpg" alt="">`).join("")}</div>`;
+  } else fond.innerHTML = "";
+}
 
 // Fond d'ambiance : la pochette donnée, floue, en fondu enchaîné sur deux calques
 const calques = document.querySelectorAll("#ambiance div");
@@ -653,6 +699,7 @@ function mosaique(th) {
 function ecranAccueil() {
   arreter();
   ambiance(null);
+  fondDePage("lapis");
   app.classList.remove("decouverte");
   theme = null;
   app.innerHTML = `<section class="hero">
@@ -717,6 +764,7 @@ function demander(message, ok) {
 
 function afficher() {
   arreter();
+  fondDePage(theme.id === "animes" ? "mangas" : "jeux");
   app.classList.remove("decouverte");
   if (s.phase === "choix") ecranChoix();
   else if (s.phase === "tournoi") ecranDuel();
