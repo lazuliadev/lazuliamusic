@@ -26,11 +26,9 @@
   #ambiance div.vu { opacity:.38; }
   /* Fond de page : lapis-lazuli à l'accueil, mosaïque de couvertures pour chaque thème (mangas, jeux célèbres) */
   #fond { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  #fond.lapis { background:radial-gradient(ellipse at 30% 25%, #1d3a8f 0%, #10235e 45%, #070f2e 100%); }
-  #fond svg { position:absolute; inset:0; width:100%; height:100%; }
-  #fond .paillette { animation:scintille 4s ease-in-out infinite; }
-  @keyframes scintille { 0%,100% { opacity:.25; } 50% { opacity:1; } }
-  #fond.lapis::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%, #04081a00 35%, #04081acc 100%); }
+  #fond.lapis { background:#0a1a4a url("fonds/accueil.jpg") center / cover no-repeat; }
+  @media (orientation:portrait) { #fond.lapis { background-image:url("fonds/accueil-mobile.jpg"); } }
+  #fond.lapis::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%, #04081a40 30%, #04081a99 100%); }
   #fond .mos { position:absolute; inset:-12% -8%; display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:12px; transform:rotate(-6deg); opacity:.5; }
   #fond .mos img { display:block; width:100%; aspect-ratio:2 / 3; object-fit:cover; border-radius:8px; }
   #fond.mangas::after, #fond.jeux::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 35%, #0c0c10a6 0%, #0c0c10c4 65%, #0c0c10e6 100%); }
@@ -390,20 +388,10 @@ function fondDePage(type) {
   fondActuel = type;
   fond.className = type || "";
   document.body.classList.toggle("avec-fond", !!type);
-  if (type === "lapis") {
-    // Paillettes dorées (une sur trois scintille) et veines claires, tirées au hasard à chaque affichage
-    const hasard = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
-    const paillettes = Array.from({ length: 160 }, (_, i) => `<circle cx="${hasard(0, 1600)}" cy="${hasard(0, 900)}" r="${hasard(.5, 2.2)}" fill="#ffcf4a" opacity=".55"
-      ${i % 3 ? "" : `class="paillette" style="animation-duration:${hasard(2, 5)}s;animation-delay:-${hasard(0, 5)}s"`}/>`).join("");
-    fond.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      <path d="M-20 160 C300 100 480 300 800 220 S1300 60 1640 180" stroke="#9fb6ff" stroke-opacity=".16" stroke-width="3" fill="none"/>
-      <path d="M-20 680 C340 620 620 760 960 640 S1420 520 1640 600" stroke="#c8d4ff" stroke-opacity=".1" stroke-width="5" fill="none"/>
-      <path d="M200 900 C300 640 480 560 620 0" stroke="#9fb6ff" stroke-opacity=".07" stroke-width="9" fill="none"/>
-      <path d="M1300 900 C1250 700 1380 500 1500 0" stroke="#9fb6ff" stroke-opacity=".06" stroke-width="6" fill="none"/>
-      ${paillettes}</svg>`;
-  } else if (MOSAIQUES[type]) {
-    // Assez de couvertures pour couvrir un grand écran, dans un ordre différent à chaque fois
-    const noms = MOSAIQUES[type], liste = [...melanger(noms), ...melanger(noms), ...melanger(noms)];
+  if (MOSAIQUES[type]) {
+    // Ordre tiré au hasard, puis répété à l'identique pour couvrir un grand écran : deux exemplaires
+    // d'une même couverture sont ainsi toujours séparés par toutes les autres, jamais voisins
+    const ordre = melanger(MOSAIQUES[type]), liste = [...ordre, ...ordre, ...ordre];
     fond.innerHTML = `<div class="mos">${liste.map(n => `<img src="fonds/${type}/${n}.jpg" alt="">`).join("")}</div>`;
   } else fond.innerHTML = "";
 }
